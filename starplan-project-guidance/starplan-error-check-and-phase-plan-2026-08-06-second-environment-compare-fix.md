@@ -120,3 +120,17 @@
 
 本轮为纯文档变更（新增 1 个文件 + 1 处链接），无代码与测试改动；
 `git diff --check` 干净，密钥扫描无命中。
+
+## 六、2026-08-09 补充：人工确认指引与外部复核核对表（纯文档）
+
+第二环境复跑已在 `8c331c0` 验收通过（242 passed，三案例 compare 0/0/0，
+已合入 main，`aab351a`）。本轮新增两份 P3 人工证据文档：
+
+- `evidence/human_confirmation_guide.md`：三份 `human_confirmation.md` 的填写
+  指引，含每案例逐项核对要点、真实/模拟边界标注规则、未成年人场景与常见错误。
+- `evidence/external_science_review_checklist.md`：外部复核核对表，含三案例
+  待复核数值（M31 坐标/窗口/峰值、M42 -5.7° 与 M29/M57 备选、案例三 16 分钟
+  延迟与 19:30 第二轮）、独立验证方法、结论与签名栏。
+
+文档中的数值已与 `evidence/` 重建后的产物逐一核对（plan.json /
+review_report.md / second_plan.json）。本轮为纯文档变更，无代码与测试改动。

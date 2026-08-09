@@ -75,6 +75,9 @@ StarPlan\.venv\Scripts\python.exe -X utf8 StarPlan\scripts\build_evidence_pack.p
 
 ## 人工确认流程
 
+> 填写前先读 **`evidence/human_confirmation_guide.md`**（每份清单的逐项核对要点
+> 与真实/模拟边界标注规则）。
+
 1. 打开每个 `case_XX/human_confirmation.md`。
 2. 标注确认性质：真实观测 / 模拟演示 / 混合（必须诚实标注，模拟不冒充真实）。
 3. 逐项打勾并填写日期、确认人、备注。
@@ -103,6 +106,10 @@ StarPlan\.venv\Scripts\python.exe -X utf8 StarPlan\scripts\compare_evidence_hash
 包含最新 main 上的完整重跑步骤、验收标准和提交流程。
 
 ## 外部科学复核
+
+> 复核人直接使用 **`evidence/external_science_review_checklist.md`** 填写，
+> 完成后保存为 `evidence/external_science_review_<日期>.md` 或并入对应
+> `human_confirmation.md` 备注区。
 
 请一位非团队成员（老师、学长、天文爱好者）独立核对以下数值：
 
