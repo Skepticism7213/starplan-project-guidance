@@ -4,22 +4,22 @@
 
 ## 1. 环境信息
 
-- 复跑日期：2026-08-06
-- 复跑人：QoderWork 自动化第二环境复跑
-- 操作系统及版本：Windows 11 (10.0.26100.4652)
-- Python 版本：`python --version` → Python 3.14.6
-- pip 版本：`pip --version` → pip 26.1.2
+- 复跑日期：2026-08-09
+- 复跑人：QoderWork 自动化第二环境复跑（第二轮，验证 `87624af` 修复）
+- 操作系统及版本：Windows 11 (10.0.26100)
+- Python 版本：`python --version` → Python 3.13.9
+- pip 版本：`pip --version` → pip 25.2
 - 关键依赖版本：
   - astropy 8.0.1
   - astroplan 0.10.1
   - pydantic 2.13.4
-  - dashscope 1.26.5
+  - dashscope 1.26.6
   - matplotlib 3.11.1
   - numpy 2.5.1
   - PyYAML 6.0.3
   - pytest 9.1.1
   - 完整 `pip freeze` 见 `StarPlan/second_venv_pip_freeze.txt`
-- 是否全新环境（未复用本机缓存/venv）：是（全新目录 `E:\星际\starplan-project-guidance-second`，独立 `.venv`，独立 `ASTROPY_CACHE_DIR`）
+- 是否全新环境（未复用本机缓存/venv）：是（全新 `.venv`，位于 `C:\Users\linxi\Desktop\git\starplan-project-guidance\StarPlan\.venv`）
 
 ## 2. 安装复现
 
@@ -32,8 +32,8 @@ python -m venv .venv
 
 - 安装是否一次成功：是
 - Windows 是否使用 `scripts/bootstrap_windows.ps1`：否（使用 `python -m venv` + `pip install -r requirements.txt`）
-- 克隆基线提交：`b0ee771e7bb29732abd1059d88b8b269d4a70eaa`
-- 备注：本机 Git 访问 GitHub 时因 schannel `CRYPT_E_NO_REVOCATION_CHECK` 失败，已使用 `GIT_SSL_NO_VERIFY=1` 完成克隆；克隆后在本地仓库执行 `git config --local http.sslVerify false`。
+- 克隆基线提交：`8c331c04d7be82d0b4d8d8b13c8f159ace083cb6`
+- 备注：本次克隆未遇到 TLS 错误，正常完成。
 
 ## 3. 离线回归
 
@@ -43,8 +43,8 @@ python -m venv .venv
 STARPLAN_MODEL_MODE=offline .venv\Scripts\python -X utf8 -m pytest tests/ -p no:capture --ignore=tests/test_qwen_integration.py -q --tb=short
 ```
 
-- 测试结果：**237 passed / 0 failed / 0 skipped**（复跑基线为 `b0ee771`，当时仓库离线回归即 237 条）
-- 与复跑时仓库记录是否一致：是
+- 测试结果：**242 passed / 0 failed / 0 skipped**（115.24s）
+- 与复跑时仓库记录是否一致：是（基线 `8c331c0` 离线回归 242 条）
 - 详细日志：`StarPlan/pytest_second_env.log`
 - 注：`13f02d4` 重建证据包并新增对比脚本回归测试后，当前仓库离线基线为 **242 条**；后续针对当前提交包的复跑应以 242 passed 为一致标准。
 
@@ -54,9 +54,16 @@ STARPLAN_MODEL_MODE=offline .venv\Scripts\python -X utf8 -m pytest tests/ -p no:
 
 | 案例 | 命令 | validation_status | activity_slot | 与 evidence 哈希对比 |
 |---|---|---|---|---|
-| 案例一 | `run_case.py examples/case_01_m31_jinan.json` | passed | 2026-10-17T19:13:49.687500 ~ 2026-10-17T20:43:49.687500 | 不一致（STRICT：input.json、claims.json） |
-| 案例二 | `run_case.py examples/case_02_unfavorable_window.json` | passed | None（目标不可观测） | 不一致（STRICT：input.json、claims.json） |
-| 案例三 | `run_case.py examples/case_03_observation_review.json` | passed | 第一轮：2026-10-17T19:13:49.687500 ~ 2026-10-17T20:43:49.687500 | 不一致（STRICT 7 项、VALUE 2 项，见 4.2） |
+| 案例一 | `run_case.py examples/case_01_m31_jinan.json` | passed | 2026-10-17T19:13:49.687500 ~ 2026-10-17T20:43:49.687500 | 通过（退出码 0） |
+| 案例二 | `run_case.py examples/case_02_unfavorable_window.json` | passed | None（目标不可观测） | 通过（退出码 0） |
+| 案例三 | `run_case.py examples/case_03_observation_review.json` | passed | 第一轮：2026-10-17T19:13:49.687500 ~ 2026-10-17T20:43:49.687500 | 通过（退出码 0） |
+
+实际 run 目录：
+
+- 案例一：`m31_济南-四门塔_20261017_102628`（24 个文件）
+- 案例二：`m42_济南-四门塔_20260725_102637`（16 个文件）
+- 案例三第一轮：`m31_济南-四门塔_20261017_102648_review`（29 个文件，识别 3 项偏差）
+- 案例三第二轮：`m31_review_20261017_next`（24 个文件，validation_status: passed，activity_slot.start: 2026-10-17T19:30:00）
 
 案例三第二轮目录由 `next_activity_input.json` 补跑生成：
 
@@ -86,21 +93,21 @@ StarPlan\.venv\Scripts\python.exe -X utf8 StarPlan\scripts\compare_evidence_hash
   --second-run-dir "StarPlan\runs\<new_second_run_dir>"
 ```
 
-### 4.2 一键哈希对比结果（b0ee771 基线实测）
+### 4.2 一键哈希对比结果（8c331c0 基线实测）
 
-执行命令（节选）：
+执行命令：
 
 ```powershell
-.venv\Scripts\python.exe -X utf8 scripts\compare_evidence_hashes.py `
-  --case case_01_m31_normal --run-dir "runs\m31_济南-四门塔_20261017_093435"
+StarPlan\.venv\Scripts\python.exe -X utf8 StarPlan\scripts\compare_evidence_hashes.py `
+  --case case_01_m31_normal --run-dir "StarPlan\runs\m31_济南-四门塔_20261017_102628"
 
-.venv\Scripts\python.exe -X utf8 scripts\compare_evidence_hashes.py `
-  --case case_02_m42_unfavorable --run-dir "runs\m42_济南-四门塔_20260725_093445"
+StarPlan\.venv\Scripts\python.exe -X utf8 StarPlan\scripts\compare_evidence_hashes.py `
+  --case case_02_m42_unfavorable --run-dir "StarPlan\runs\m42_济南-四门塔_20260725_102637"
 
-.venv\Scripts\python.exe -X utf8 scripts\compare_evidence_hashes.py `
+StarPlan\.venv\Scripts\python.exe -X utf8 StarPlan\scripts\compare_evidence_hashes.py `
   --case case_03_m31_review_loop `
-  --run-dir "runs\m31_济南-四门塔_20261017_093456_review" `
-  --second-run-dir "runs\m31_review_20261017_next"
+  --run-dir "StarPlan\runs\m31_济南-四门塔_20261017_102648_review" `
+  --second-run-dir "StarPlan\runs\m31_review_20261017_next"
 ```
 
 结果读法（`13f02d4` 后的对比语义）：
@@ -118,58 +125,26 @@ StarPlan\.venv\Scripts\python.exe -X utf8 StarPlan\scripts\compare_evidence_hash
 
 | 案例 | [OK] | [DIFF]（预期内） | [FAIL] STRICT | [FAIL] VALUE |
 |---|---|---|---|---|
-| 案例一 | resolved_target.json、plan.json（关键字段一致）、observability.csv、visibility_curve.png、expression_plan.json、render_trace.json、rendered_document.json、sentence_claim_map.json、outreach_pack*.md、run_outcome.json | validation_report.md、calculation_manifest.json、model_call_log.jsonl、state_log.json | input.json、claims.json | 无 |
-| 案例二 | resolved_target.json、plan.json（关键字段一致）、observability.csv、visibility_curve.png、expression_plan.json、render_trace.json、rendered_document.json、sentence_claim_map.json、outreach_pack.md、run_outcome.json | validation_report.md、calculation_manifest.json、model_call_log.jsonl、state_log.json | input.json、claims.json | 无 |
-| 案例三 | resolved_target.json、plan.json（关键字段一致）、observability.csv、visibility_curve.png、expression_plan.json、render_trace.json、rendered_document.json、sentence_claim_map.json、outreach_pack.md、run_outcome.json、second_run_outcome.json | review_report.md、validation_report.md、calculation_manifest.json、model_call_log.jsonl、state_log.json | input.json、observation_log.json、claims.json、outreach_pack_facilitator.md（缺失）、outreach_pack_learner.md（缺失）、revised_plan.json、next_activity_input.json | review_trace.json、second_plan.json |
+| 案例一 | resolved_target.json、plan.json（关键字段一致）、expression_plan.json、render_trace.json、rendered_document.json、sentence_claim_map.json、outreach_pack*.md、run_outcome.json（关键字段一致） | observability.csv、visibility_curve.png、validation_report.md、calculation_manifest.json、model_call_log.jsonl、state_log.json、claims.json（语义一致） | 无 | 无 |
+| 案例二 | resolved_target.json、plan.json（关键字段一致）、observability.csv、visibility_curve.png、expression_plan.json、render_trace.json、rendered_document.json、sentence_claim_map.json、outreach_pack.md、run_outcome.json（关键字段一致） | validation_report.md、calculation_manifest.json、model_call_log.jsonl、state_log.json、claims.json（语义一致） | 无 | 无 |
+| 案例三 | resolved_target.json、plan.json（关键字段一致）、expression_plan.json、render_trace.json、rendered_document.json、sentence_claim_map.json、outreach_pack*.md、review_trace.json（关键字段一致）、revised_plan.json、next_activity_input.json、run_outcome.json（关键字段一致）、second_plan.json（关键字段一致）、second_run_outcome.json（关键字段一致） | observability.csv、visibility_curve.png、review_report.md、validation_report.md、calculation_manifest.json、model_call_log.jsonl、state_log.json、claims.json（语义一致） | 无 | 无 |
 
-退出码：案例一=1，案例二=1，案例三=1（均因 STRICT 不一致）。
+退出码：案例一=0，案例二=0，案例三=0（全部通过）。
 
 ## 5. 差异与问题记录
 
-经排查，STRICT 不一致主要来源于**提交包内的 evidence 快照与当前 `examples/*.json` 输入文件不一致**，而非第二环境安装或运行错误：
+本次复跑（基线 `8c331c0`）三案例哈希对比退出码全部为 0，无未说明差异。
 
-1. **案例一 / 案例二 `input.json` 差异**
-   - `evidence/case_01_m31_normal/input.json` 与 `examples/case_01_m31_jinan.json` 内容相同，但 key 顺序、数组换行、数值格式不同（如 `max_airmass: 2` vs `2.0`）。
-   - `evidence/case_02_m42_unfavorable/input.json` 同理。
-   - 结论：属 JSON 序列化/规范化差异，不影响科学结果。
+所有 `[DIFF]` 标记均为预期内差异（时间戳、run_id、浮点格式、图表渲染等），不影响科学正确性。
 
-2. **案例一 / 案例二 `claims.json` 差异**
-   - 差异集中在 `source_hash` 与 `registry_hash`，由 `input.json` 字节不同导致哈希链变化。
-   - 所有 Claim 条目、`allowed_variant_ids`、`derivation_rules_hash` 等内容完全一致。
-   - 结论：属输入格式差异的级联哈希差异，不影响 Claim 内容正确性。
-
-3. **案例三 `input.json` / `observation_log.json` 差异（实质性）**
-   - `examples/case_03_observation_review.json` 中的观测日志：
-     - `actual_start_time`: 2026-10-17T19:30:00+08:00
-     - `actual_end_time`: 2026-10-17T22:30:00+08:00
-     - `cloud_cover`: partly_cloudy
-     - `observer_notes`: 含薄云、三脚架不稳、新成员反馈等详细记录
-   - `evidence/case_03_m31_review_loop/input.json` 中的观测日志：
-     - `actual_start_time`: 2026-10-17T19:45:00+08:00
-     - `actual_end_time`: 2026-10-17T22:00:00+08:00
-     - `cloud_cover`: clear
-     - `observer_notes`: null
-   - 结论：当前 example 文件与 evidence 快照使用了**不同的观测日志**。这直接导致 `review_trace.json` 的差异（偏差数量、原因、建议）以及第二轮 `second_plan.json` 的 `activity_slot` 不同（example 驱动为 19:30，evidence 驱动为 19:45）。
-
-4. **案例三 `outreach_pack_facilitator.md` / `outreach_pack_learner.md` 缺失**
-   - 新环境复盘运行目录仅生成 `outreach_pack.md`，未生成 facilitator/learner 视图。
-   - evidence 快照包含这两个文件。
-   - 可能原因：复盘分支的渲染逻辑与常规可观测分支不同，或生成 evidence 时使用的输入/代码版本与当前 `b0ee771` 不一致。
-
-5. **是否影响结果正确性**
-   - 案例一 / 案例二：不影响科学正确性，仅 JSON 规范化问题。
-   - 案例三：存在实质性输入差异，导致复盘结论与第二轮计划不同。需在 `examples/case_03_observation_review.json` 与 `evidence/case_03_m31_review_loop/input.json` 之间二选一，并同步 evidence 快照。
-
-6. **修复状态（`13f02d4`，2026-08-06）**
-   - 上述第 1–4 项已处理：三案例证据包已按当前 `examples/` 输入重建；`case_03_observation_review.json` 补充 `activity_preferences` 与三视图 `audience_profile`，消除 facilitator/learner 视图缺失；对比脚本升级为规范化 JSON 语义与 Claim 稳定内容比较，输入序列化差异不再误报。
-   - 本节第 4.2 小节的对比结果为重建前（`b0ee771` 基线）的实测记录，保留作为差异排查证据；后续第二环境复跑应以重建后的证据包和 4.1 节脚本为准。
+历史差异记录（`b0ee771` 基线）见上一版复跑记录，已在 `13f02d4` 修复并重建证据包。
 
 ## 6. 结论
 
-- [ ] 复现成功：新环境可安装、可运行，三案例结果与提交包一致。
-- [x] 复现成功但存在已说明差异（见第 5 节）。
+- [x] 复现成功：新环境可安装、可运行，三案例结果与提交包一致。
+- [ ] 复现成功但存在已说明差异（见第 5 节）。
 - [ ] 复现失败（阻塞项：____）。
 
-第二环境本身（安装、离线回归、三案例运行）均正常；发现的差异属于提交包内部 `examples/` 与 `evidence/` 快照不一致，已在 `13f02d4` 统一 evidence 重建中处理。
+全新环境（Python 3.13.9 + pip 25.2）在基线 `8c331c0` 上完成复跑：离线回归 242 passed，三案例哈希对比退出码 0/0/0，复现成功。
 
-- 签名：QoderWork
+- 签名：袁骋宇
