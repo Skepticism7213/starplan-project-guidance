@@ -50,7 +50,7 @@ powershell -ExecutionPolicy Bypass -File scripts/bootstrap_windows.ps1
 在新对话中发送：
 
 ```text
-请把 E:\learning\阿里云揭榜挂帅\starplan-project-guidance\StarPlan\qoderwork-skill
+请把 <仓库根目录>\StarPlan\qoderwork-skill
 文件夹安装为 Skill，放到 ~/.qoderwork/skills/starplan-loop/ 目录
 ```
 
@@ -92,8 +92,8 @@ powershell -ExecutionPolicy Bypass -File scripts/bootstrap_windows.ps1
 ### 任务 3：实际活动复盘与下一轮
 
 ```text
-上次 M31 活动实际 19:45 才开始（原计划 19:13），22:00 结束，天晴。
-请复盘偏差原因并生成下一轮可执行输入。
+上次 M31 活动实际 19:30 才开始（原计划 19:13，晚到约 16 分钟），22:30 结束，
+期间有薄云、三脚架不太稳。请复盘偏差原因并生成下一轮可执行输入。
 ```
 
 每个任务应展示：QoderWork 自动/手动触发 Skill → 调用 MCP 工具 →
@@ -112,15 +112,15 @@ powershell -ExecutionPolicy Bypass -File scripts/bootstrap_windows.ps1
 
 ```json
 {
-  "actual_start_time": "2026-10-17T19:45:00",
-  "actual_end_time": "2026-10-17T22:00:00",
+  "actual_start_time": "2026-10-17T19:30:00+08:00",
+  "actual_end_time": "2026-10-17T22:30:00+08:00",
   "targets_observed": ["M31"],
   "targets_missed": [],
   "equipment_used": "binoculars",
-  "cloud_cover": "clear",
-  "seeing_conditions": "good",
-  "observer_notes": "大家迟到约30分钟",
-  "success_rating": 4
+  "cloud_cover": "partly_cloudy",
+  "seeing_conditions": "fair",
+  "observer_notes": "晚到；20:50-21:10有薄云；三脚架不稳；新成员反馈M31不如预期清晰",
+  "success_rating": 3
 }
 ```
 

@@ -19,7 +19,7 @@
   - PyYAML 6.0.3
   - pytest 9.1.1
   - 完整 `pip freeze` 见 `StarPlan/second_venv_pip_freeze.txt`
-- 是否全新环境（未复用本机缓存/venv）：是（全新 `.venv`，位于 `C:\Users\linxi\Desktop\git\starplan-project-guidance\StarPlan\.venv`）
+- 是否全新环境（未复用本机缓存/venv）：是（全新 `.venv`，位于第二环境机器的 `<仓库根目录>\StarPlan\.venv`）
 
 ## 2. 安装复现
 
@@ -33,6 +33,7 @@ python -m venv .venv
 - 安装是否一次成功：是
 - Windows 是否使用 `scripts/bootstrap_windows.ps1`：否（使用 `python -m venv` + `pip install -r requirements.txt`）
 - 克隆基线提交：`8c331c04d7be82d0b4d8d8b13c8f159ace083cb6`
+- 基线有效性说明：复跑基线 `8c331c0` 与当前 main（`0f94ec6`）之间的差异仅为日志与文档（7 个文件，无任何 `.py` 代码变更），代码等价，本复跑结论对当前 main 依然有效。
 - 备注：本次克隆未遇到 TLS 错误，正常完成。
 
 ## 3. 离线回归
