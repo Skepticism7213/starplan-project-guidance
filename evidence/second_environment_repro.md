@@ -43,7 +43,7 @@ python -m venv .venv
 STARPLAN_MODEL_MODE=offline .venv\Scripts\python -X utf8 -m pytest tests/ -p no:capture --ignore=tests/test_qwen_integration.py -q --tb=short
 ```
 
-- 测试结果：**242 passed / 0 failed / 0 skipped**（115.24s）
+- 测试结果：**242 passed / 0 failed / 0 skipped**（112.06s）
 - 与复跑时仓库记录是否一致：是（基线 `8c331c0` 离线回归 242 条）
 - 详细日志：`StarPlan/pytest_second_env.log`
 - 注：`13f02d4` 重建证据包并新增对比脚本回归测试后，当前仓库离线基线为 **242 条**；后续针对当前提交包的复跑应以 242 passed 为一致标准。
@@ -60,9 +60,9 @@ STARPLAN_MODEL_MODE=offline .venv\Scripts\python -X utf8 -m pytest tests/ -p no:
 
 实际 run 目录：
 
-- 案例一：`m31_济南-四门塔_20261017_102628`（24 个文件）
-- 案例二：`m42_济南-四门塔_20260725_102637`（16 个文件）
-- 案例三第一轮：`m31_济南-四门塔_20261017_102648_review`（29 个文件，识别 3 项偏差）
+- 案例一：`m31_济南-四门塔_20261017_105208`（24 个文件）
+- 案例二：`m42_济南-四门塔_20260725_105217`（16 个文件）
+- 案例三第一轮：`m31_济南-四门塔_20261017_105229_review`（29 个文件，识别 3 项偏差）
 - 案例三第二轮：`m31_review_20261017_next`（24 个文件，validation_status: passed，activity_slot.start: 2026-10-17T19:30:00）
 
 案例三第二轮目录由 `next_activity_input.json` 补跑生成：
@@ -99,14 +99,14 @@ StarPlan\.venv\Scripts\python.exe -X utf8 StarPlan\scripts\compare_evidence_hash
 
 ```powershell
 StarPlan\.venv\Scripts\python.exe -X utf8 StarPlan\scripts\compare_evidence_hashes.py `
-  --case case_01_m31_normal --run-dir "StarPlan\runs\m31_济南-四门塔_20261017_102628"
+  --case case_01_m31_normal --run-dir "StarPlan\runs\m31_济南-四门塔_20261017_105208"
 
 StarPlan\.venv\Scripts\python.exe -X utf8 StarPlan\scripts\compare_evidence_hashes.py `
-  --case case_02_m42_unfavorable --run-dir "StarPlan\runs\m42_济南-四门塔_20260725_102637"
+  --case case_02_m42_unfavorable --run-dir "StarPlan\runs\m42_济南-四门塔_20260725_105217"
 
 StarPlan\.venv\Scripts\python.exe -X utf8 StarPlan\scripts\compare_evidence_hashes.py `
   --case case_03_m31_review_loop `
-  --run-dir "StarPlan\runs\m31_济南-四门塔_20261017_102648_review" `
+  --run-dir "StarPlan\runs\m31_济南-四门塔_20261017_105229_review" `
   --second-run-dir "StarPlan\runs\m31_review_20261017_next"
 ```
 

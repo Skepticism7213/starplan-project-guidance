@@ -5,11 +5,11 @@
   [OK] Observable! Recommended: 19:13 ~ 04:28
     Peak altitude: 85.0 deg
 [3/4] Generating outreach pack for audience: 天文社新成员
-  [OK] Outreach pack [template]: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_case1_gets_realistic_slot0\run\outreach_pack.md
+  [OK] Outreach pack [template]: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_case1_gets_realistic_slot0\run\outreach_pack.md
 [4/4] No observation log provided -- skipping review
 
-[OK] Run complete: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_case1_gets_realistic_slot0\run
-  Files: 24 in C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_case1_gets_realistic_slot0\run
+[OK] Run complete: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_case1_gets_realistic_slot0\run
+  Files: 24 in C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_case1_gets_realistic_slot0\run
 .  astronomy_runtime=offline_bundled_data
 [1/4] Resolving target: M31
   [OK] M31: RA=10.6847 deg, Dec=41.2688 deg
@@ -17,11 +17,11 @@
   [OK] Observable! Recommended: 19:13 ~ 04:28
     Peak altitude: 85.0 deg
 [3/4] Generating outreach pack for audience: 天文社新成员
-  [OK] Outreach pack [template]: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_views_share_numeric_claim0\run\outreach_pack.md
+  [OK] Outreach pack [template]: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_views_share_numeric_claim0\run\outreach_pack.md
 [4/4] No observation log provided -- skipping review
 
-[OK] Run complete: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_views_share_numeric_claim0\run
-  Files: 20 in C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_views_share_numeric_claim0\run
+[OK] Run complete: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_views_share_numeric_claim0\run
+  Files: 20 in C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_views_share_numeric_claim0\run
 .  astronomy_runtime=offline_bundled_data
 [1/4] Resolving target: M31
   [OK] M31: RA=10.6847 deg, Dec=41.2688 deg
@@ -29,11 +29,11 @@
   [OK] Observable! Recommended: 19:13 ~ 04:28
     Peak altitude: 85.0 deg
 [3/4] Generating outreach pack for audience: 天文社新成员
-  [OK] Outreach pack [template]: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_youth_policy_applies_and_0\run\outreach_pack.md
+  [OK] Outreach pack [template]: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_youth_policy_applies_and_0\run\outreach_pack.md
 [4/4] No observation log provided -- skipping review
 
-[OK] Run complete: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_youth_policy_applies_and_0\run
-  Files: 16 in C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_youth_policy_applies_and_0\run
+[OK] Run complete: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_youth_policy_applies_and_0\run
+  Files: 16 in C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_youth_policy_applies_and_0\run
 .  astronomy_runtime=offline_bundled_data
 [1/4] Resolving target: M42
   [OK] M42: RA=83.8201 deg, Dec=-5.3876 deg
@@ -43,14 +43,14 @@
     Suggestion: 已验证的替代目标：M29（天鹅座疏散星团） 当晚可观测，最高高度 75.2°，推荐窗口 01:36–03:21
     Suggestion: 已验证的替代目标：M57（环状星云） 当晚可观测，最高高度 56.3°，推荐窗口 01:36–03:21
 [3/4] Generating outreach pack for audience: 天文社新成员
-  [OK] Cancellation/alternative pack [template]: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_m42_has_no_fake_activity_0\run_m42\outreach_pack.md
+  [OK] Cancellation/alternative pack [template]: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_m42_has_no_fake_activity_0\run_m42\outreach_pack.md
     Alt: 当季更适合观测的替代目标：M29、M57
     Alt: 建议将活动改期到约束条件满足时再举行
     Alt: 可以利用本次集会时间进行室内天文知识讲座或星图认读练习
 [4/4] No observation log provided -- skipping review
 
-[OK] Run complete: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_m42_has_no_fake_activity_0\run_m42
-  Files: 16 in C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_m42_has_no_fake_activity_0\run_m42
+[OK] Run complete: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_m42_has_no_fake_activity_0\run_m42
+  Files: 16 in C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_m42_has_no_fake_activity_0\run_m42
 .  astronomy_runtime=offline_bundled_data
 [1/4] Resolving target: M31
   [OK] M31: RA=10.6847 deg, Dec=41.2688 deg
@@ -58,40 +58,40 @@
   [OK] Observable! Recommended: 19:13 ~ 04:28
     Peak altitude: 85.0 deg
 [3/4] Generating outreach pack for audience: 天文社新成员
-  [OK] Outreach pack [template]: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_adult_audience_without_pr0\run\outreach_pack.md
+  [OK] Outreach pack [template]: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_adult_audience_without_pr0\run\outreach_pack.md
 [4/4] No observation log provided -- skipping review
 
-[OK] Run complete: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_adult_audience_without_pr0\run
-  Files: 16 in C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_adult_audience_without_pr0\run
+[OK] Run complete: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_adult_audience_without_pr0\run
+  Files: 16 in C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_adult_audience_without_pr0\run
 .[CHAT] Qwen tool-calling orchestration mode
   Input: 帮我规划10月17号在济南四门塔观测M31
   [OK] 最终输出使用 Claim 渲染（Qwen 原文 6 chars 仅供审计）
   [OK] Final response (337 chars, blocked=True)
   [OK] Tool calls: 4
   [OK] Model calls: 1 (chat_orchestration_round0)
-  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_chat_run_persists_csv_and0\chat_artifacts
+  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_chat_run_persists_csv_and0\chat_artifacts
 .[CHAT] Qwen tool-calling orchestration mode
   Input: 帮我规划10月17号在济南四门塔观测M31
   [OK] 最终输出使用 Claim 渲染（Qwen 原文 6 chars 仅供审计）
   [OK] Final response (337 chars, blocked=True)
   [OK] Tool calls: 4
   [OK] Model calls: 1 (chat_orchestration_round0)
-  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_chat_delivery_unaffected_0\chat_artifacts
+  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_chat_delivery_unaffected_0\chat_artifacts
 ....................[CHAT] Qwen tool-calling orchestration mode
   Input: 帮我规划10月17号在济南四门塔观测M31
   [OK] 最终输出使用 Claim 渲染（Qwen 原文 6 chars 仅供审计）
   [OK] Final response (337 chars, blocked=True)
   [OK] Tool calls: 4
   [OK] Model calls: 1 (chat_orchestration_round0)
-  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_chat_normalizes_location_0\chat_location
+  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_chat_normalizes_location_0\chat_location
 .[CHAT] Qwen tool-calling orchestration mode
   Input: 帮我规划10月17号在济南四门塔观测M31
   [OK] 最终输出使用 Claim 渲染（Qwen 原文 6 chars 仅供审计）
   [OK] Final response (337 chars, blocked=True)
   [OK] Tool calls: 4
   [OK] Model calls: 1 (chat_orchestration_round0)
-  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_chat_round_limit_is_six_o0\chat_rounds
-................................[WARN] missing artifact claims.json in C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_evidence_builder_rejects_0\runs\canonical
+  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_chat_round_limit_is_six_o0\chat_rounds
+................................[WARN] missing artifact claims.json in C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_evidence_builder_rejects_0\runs\canonical
 ...............  astronomy_runtime=offline_bundled_data
 [1/4] Resolving target: M31
   [OK] M31: RA=10.6847 deg, Dec=41.2688 deg
@@ -303,11 +303,11 @@
   [OK] Observable! Recommended: 19:13 ~ 04:28
     Peak altitude: 85.0 deg
 [3/4] Generating outreach pack for audience: 天文社新成员
-  [OK] Outreach pack [template]: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_starplan_run_via_handle_m0\m31_济南-四门塔_20261017_102235\outreach_pack.md
+  [OK] Outreach pack [template]: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_starplan_run_via_handle_m0\m31_济南-四门塔_20261017_105031\outreach_pack.md
 [4/4] No observation log provided -- skipping review
 
-[OK] Run complete: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_starplan_run_via_handle_m0\m31_济南-四门塔_20261017_102235
-  Files: 24 in C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_starplan_run_via_handle_m0\m31_济南-四门塔_20261017_102235
+[OK] Run complete: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_starplan_run_via_handle_m0\m31_济南-四门塔_20261017_105031
+  Files: 24 in C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_starplan_run_via_handle_m0\m31_济南-四门塔_20261017_105031
 ................................  astronomy_runtime=offline_bundled_data
 [1/4] Resolving target: M31
   [OK] M31: RA=10.6847 deg, Dec=41.2688 deg
@@ -315,13 +315,13 @@
   [OK] Observable! Recommended: 19:13 ~ 04:28
     Peak altitude: 85.0 deg
 [3/4] Generating outreach pack for audience: 天文社新成员
-  [OK] Outreach pack [template]: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_second_run_uses_next_inpu0\run1\outreach_pack.md
+  [OK] Outreach pack [template]: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_second_run_uses_next_inpu0\run1\outreach_pack.md
 [4/4] Reviewing observation log
   [OK] Deviations found: 1
-  [OK] Review report: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_second_run_uses_next_inpu0\run1\review_report.md
+  [OK] Review report: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_second_run_uses_next_inpu0\run1\review_report.md
 
-[OK] Run complete: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_second_run_uses_next_inpu0\run1
-  Files: 21 in C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_second_run_uses_next_inpu0\run1
+[OK] Run complete: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_second_run_uses_next_inpu0\run1
+  Files: 21 in C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_second_run_uses_next_inpu0\run1
   astronomy_runtime=offline_bundled_data
 [1/4] Resolving target: M31
   [OK] M31: RA=10.6847 deg, Dec=41.2688 deg
@@ -329,11 +329,11 @@
   [OK] Observable! Recommended: 19:13 ~ 04:28
     Peak altitude: 85.0 deg
 [3/4] Generating outreach pack for audience: 天文社新成员
-  [OK] Outreach pack [template]: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_second_run_uses_next_inpu0\run2\outreach_pack.md
+  [OK] Outreach pack [template]: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_second_run_uses_next_inpu0\run2\outreach_pack.md
 [4/4] No observation log provided -- skipping review
 
-[OK] Run complete: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_second_run_uses_next_inpu0\run2
-  Files: 16 in C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_second_run_uses_next_inpu0\run2
+[OK] Run complete: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_second_run_uses_next_inpu0\run2
+  Files: 16 in C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_second_run_uses_next_inpu0\run2
 ..  astronomy_runtime=offline_bundled_data
 [1/4] Resolving target: M42
   [OK] M42: RA=83.8201 deg, Dec=-5.3876 deg
@@ -372,7 +372,7 @@
   [OK] Final response (68 chars, blocked=True)
   [OK] Tool calls: 3
   [OK] Model calls: 1 (chat_orchestration_round0)
-  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_chat_faults_are_blocked_w0\chat_run
+  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_chat_faults_are_blocked_w0\chat_run
 .[CHAT] Qwen tool-calling orchestration mode
   Input: 规划一次 M31 观测
   [Phase B] Forced outreach_pack build (Claims + RenderedDocument)
@@ -381,7 +381,7 @@
   [OK] Final response (68 chars, blocked=True)
   [OK] Tool calls: 3
   [OK] Model calls: 1 (chat_orchestration_round0)
-  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_chat_faults_are_blocked_w1\chat_run
+  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_chat_faults_are_blocked_w1\chat_run
 .[CHAT] Qwen tool-calling orchestration mode
   Input: 规划一次 M31 观测
   [Phase B] Forced outreach_pack build (Claims + RenderedDocument)
@@ -390,7 +390,7 @@
   [OK] Final response (68 chars, blocked=True)
   [OK] Tool calls: 3
   [OK] Model calls: 1 (chat_orchestration_round0)
-  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_chat_faults_are_blocked_w2\chat_run
+  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_chat_faults_are_blocked_w2\chat_run
 .[CHAT] Qwen tool-calling orchestration mode
   Input: 规划一次 M31 观测
   [Phase B] Forced outreach_pack build (Claims + RenderedDocument)
@@ -399,7 +399,7 @@
   [OK] Final response (68 chars, blocked=True)
   [OK] Tool calls: 3
   [OK] Model calls: 1 (chat_orchestration_round0)
-  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_chat_faults_are_blocked_w3\chat_run
+  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_chat_faults_are_blocked_w3\chat_run
 .[CHAT] Qwen tool-calling orchestration mode
   Input: 规划一次 M31 观测
   [Phase B] Forced outreach_pack build (Claims + RenderedDocument)
@@ -408,7 +408,7 @@
   [OK] Final response (68 chars, blocked=True)
   [OK] Tool calls: 3
   [OK] Model calls: 1 (chat_orchestration_round0)
-  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_chat_faults_are_blocked_w4\chat_run
+  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_chat_faults_are_blocked_w4\chat_run
 .[CHAT] Qwen tool-calling orchestration mode
   Input: 规划一次 M31 观测
   [Phase B] Forced outreach_pack build (Claims + RenderedDocument)
@@ -417,7 +417,7 @@
   [OK] Final response (68 chars, blocked=True)
   [OK] Tool calls: 3
   [OK] Model calls: 1 (chat_orchestration_round0)
-  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_chat_contract_exception_i0\chat_run
+  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_chat_contract_exception_i0\chat_run
 .[CHAT] Qwen tool-calling orchestration mode
   Input: 规划一次 M31 观测
   [Phase B] Forced outreach_pack build (Claims + RenderedDocument)
@@ -426,7 +426,7 @@
   [OK] Final response (337 chars, blocked=True)
   [OK] Tool calls: 3
   [OK] Model calls: 1 (chat_orchestration_round0)
-  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_chat_normal_path_delivers0\chat_run
+  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_chat_normal_path_delivers0\chat_run
 .[CHAT] Qwen tool-calling orchestration mode
   Input: 规划一次 M31 观测并复盘
   [Phase B] Forced outreach_pack build (Claims + RenderedDocument)
@@ -435,7 +435,7 @@
   [OK] Final response (337 chars, blocked=True)
   [OK] Tool calls: 4
   [OK] Model calls: 1 (chat_orchestration_round0)
-  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_chat_review_tool_explicit0\chat_run
+  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_chat_review_tool_explicit0\chat_run
 .[CHAT] Qwen tool-calling orchestration mode
   Input: 规划一次 M31 观测
   [Phase B] Forced outreach_pack build (Claims + RenderedDocument)
@@ -444,7 +444,7 @@
   [OK] Final response (68 chars, blocked=True)
   [OK] Tool calls: 3
   [OK] Model calls: 1 (chat_orchestration_round0)
-  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_chat_round_limit_is_fail_0\chat_run
+  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_chat_round_limit_is_fail_0\chat_run
 .  astronomy_runtime=offline_bundled_data
 [1/4] Resolving target: M31
   [OK] M31: RA=10.6847 deg, Dec=41.2688 deg
@@ -452,13 +452,13 @@
   [OK] Observable! Recommended: 19:13 ~ 04:28
     Peak altitude: 85.0 deg
 [3/4] Generating outreach pack for audience: 天文社新成员
-  [OK] Outreach pack [template]: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_structured_model_log_evid0\structured_run\outreach_pack.md
+  [OK] Outreach pack [template]: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_structured_model_log_evid0\structured_run\outreach_pack.md
     [!] [fail-closed] Qwen 调用失败，回退到确定性渲染: STARPLAN_MODEL_MODE=offline: network model call attempted. This is a tripwire — offline CI must not reach the network.
 [4/4] No observation log provided -- skipping review
   [BLOCKED] Delivery contract failed: 1 errors
 
-[OK] Run complete: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_structured_model_log_evid0\structured_run
-  Files: 14 in C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_structured_model_log_evid0\structured_run
+[OK] Run complete: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_structured_model_log_evid0\structured_run
+  Files: 14 in C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_structured_model_log_evid0\structured_run
 .  astronomy_runtime=offline_bundled_data
 [1/4] Resolving target: M31
   [OK] M31: RA=10.6847 deg, Dec=41.2688 deg
@@ -466,13 +466,13 @@
   [OK] Observable! Recommended: 19:13 ~ 04:28
     Peak altitude: 85.0 deg
 [3/4] Generating outreach pack for audience: 天文社新成员
-  [OK] Outreach pack [template]: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_structured_model_log_evid1\structured_run\outreach_pack.md
+  [OK] Outreach pack [template]: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_structured_model_log_evid1\structured_run\outreach_pack.md
     [!] [fail-closed] Qwen 调用失败，回退到确定性渲染: STARPLAN_MODEL_MODE=offline: network model call attempted. This is a tripwire — offline CI must not reach the network.
 [4/4] No observation log provided -- skipping review
   [BLOCKED] Delivery contract failed: 1 errors
 
-[OK] Run complete: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_structured_model_log_evid1\structured_run
-  Files: 15 in C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_structured_model_log_evid1\structured_run
+[OK] Run complete: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_structured_model_log_evid1\structured_run
+  Files: 15 in C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_structured_model_log_evid1\structured_run
 .[CHAT] Qwen tool-calling orchestration mode
   Input: 规划一次 M31 观测
   [Phase B] Forced outreach_pack build (Claims + RenderedDocument)
@@ -481,7 +481,7 @@
   [OK] Final response (68 chars, blocked=True)
   [OK] Tool calls: 3
   [OK] Model calls: 0 (none)
-  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_chat_without_model_event_0\chat_run
+  [OK] Run dir: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_chat_without_model_event_0\chat_run
 ..........  astronomy_runtime=offline_bundled_data
 [1/4] Resolving target: M31
   [OK] M31: RA=10.6847 deg, Dec=41.2688 deg
@@ -489,11 +489,11 @@
   [OK] Observable! Recommended: 19:58 ~ 05:13
     Peak altitude: 88.8 deg
 [3/4] Generating outreach pack for audience: astronomy club
-  [OK] Outreach pack [template]: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_non_default_timezone_keep0\new_york_run\outreach_pack.md
+  [OK] Outreach pack [template]: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_non_default_timezone_keep0\new_york_run\outreach_pack.md
 [4/4] No observation log provided -- skipping review
 
-[OK] Run complete: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_non_default_timezone_keep0\new_york_run
-  Files: 16 in C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-0\test_non_default_timezone_keep0\new_york_run
+[OK] Run complete: C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_non_default_timezone_keep0\new_york_run
+  Files: 16 in C:\Users\linxi\AppData\Local\Temp\pytest-of-linxi\pytest-1\test_non_default_timezone_keep0\new_york_run
 ................  astronomy_runtime=offline_bundled_data
 [1/4] Resolving target: 星云
 .  astronomy_runtime=offline_bundled_data
@@ -606,4 +606,4 @@ tests/test_qwen_compatible_client.py::TestNativePathFallback::test_native_dashsc
     from dashscope.assistants import Assistant, AssistantList, Assistants
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-242 passed, 1 warning in 115.24s (0:01:55)
+242 passed, 1 warning in 112.06s (0:01:52)
