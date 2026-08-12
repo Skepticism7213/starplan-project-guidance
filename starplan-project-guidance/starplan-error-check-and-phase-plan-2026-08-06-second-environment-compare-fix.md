@@ -4,7 +4,7 @@
 项目起始：2026-07-18 ｜ 官方截止：2026-09-05 00:00（北京时间）｜ 内部硬截止：2026-09-01 00:00
 当前阶段：P3 证据包与第二环境复现修复
 
-本轮依据：`C:\Users\Skepticism7213\Downloads\second_environment_repro.md`，以及远端协作分支 `origin/codex/p3-hash-compare` 中对应的第二环境记录。远端 `main` 已刷新并确认基线为 `b0ee771`；本轮修复均在该基线上进行。
+本轮依据：`<用户下载目录>\second_environment_repro.md`，以及远端协作分支 `origin/codex/p3-hash-compare` 中对应的第二环境记录。远端 `main` 已刷新并确认基线为 `b0ee771`；本轮修复均在该基线上进行。
 
 ---
 
@@ -40,7 +40,7 @@
 | 三案例 `compare_evidence_hashes.py` | **0, 0, 0**；案例三包含第二轮目录 |
 | 全量离线回归（排除 `test_qwen_integration.py`） | **242 passed / 0 failed / 0 skipped**，448.37 秒 |
 | `git diff --check` | PASS |
-| evidence 本机路径扫描 | 未发现 `C:\Users\...`、`E:\...` 等本机运行路径 |
+| evidence 本机路径扫描 | 未发现用户主目录路径、本机盘符路径等本机运行路径 |
 
 三案例的跨环境比较当前结果为：
 

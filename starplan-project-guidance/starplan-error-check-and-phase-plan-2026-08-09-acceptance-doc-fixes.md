@@ -13,14 +13,14 @@
 |---|---|---|
 | 问题 1：QoderWork 演示指南任务 3 仍为旧观测日志（19:45/22:00/clear/"迟到约30分钟"） | 任务 3 提示词与附带的结构化日志全部改为现行 `examples/case_03_observation_review.json` 口径（19:30/22:30/partly_cloudy/fair/延迟 16 分钟/success_rating 3），录屏口径与证据包统一 | `StarPlan/qoderwork-安装演示.md` |
 | 问题 2：第二环境复跑基线 8c331c0 与当前 main 0f94ec6 不一致 | 复跑记录 §2 增加"基线有效性说明"：已核实区间差异仅 7 个日志/文档文件、无任何 `.py`，代码等价，复跑结论对当前 main 有效 | `evidence/second_environment_repro.md` |
-| 问题 3：提交材料含个人本机路径 | ① 复跑记录 §1 venv 路径掩码为 `<仓库根目录>\StarPlan\.venv`；② `pytest_second_env.log` 批量脱敏 113 处（TEMP 路径 49 处、用户主目录 64 处），`linxi` 零残留；③ 演示指南对话安装示例 `E:\learning\...` 改为 `<仓库根目录>\...`；④ 全仓终扫另发现归档报告一处 `E:\learning\...`，一并掩码 | `evidence/second_environment_repro.md`、`StarPlan/pytest_second_env.log`、`StarPlan/qoderwork-安装演示.md`、`starplan-project-guidance/archive/starplan-error-check-and-phase-plan-2026-07-20.md` |
+| 问题 3：提交材料含个人本机路径 | ① 复跑记录 §1 venv 路径掩码为 `<仓库根目录>\StarPlan\.venv`；② `pytest_second_env.log` 批量脱敏 113 处（TEMP 路径 49 处、用户主目录 64 处），第二环境用户名零残留；③ 演示指南对话安装示例的绝对路径改为 `<仓库根目录>\...`；④ 全仓终扫另发现归档报告一处本机绝对路径，一并掩码 | `evidence/second_environment_repro.md`、`StarPlan/pytest_second_env.log`、`StarPlan/qoderwork-安装演示.md`、`starplan-project-guidance/archive/starplan-error-check-and-phase-plan-2026-07-20.md` |
 | 问题 5：项目计划头部状态过时（停留在 2026-08-02） | "最近更新"改为 2026-08-09；状态行重写为当前实际进度（P0/P1/P2 代码与文档完成、P3 证据包与第二环境复跑完成、剩余人工签名/外部复核/加载证据录制、P4/P5 未开始） | `starplan-project-guidance/starplan-loop-project-plan.md` |
 
 ### 1.2 验证结果
 
 | 检查项 | 结果 |
 |---|---|
-| 个人路径终扫（`linxi` / `E:\learning` / `E:\星际`） | 全仓零残留 |
+| 个人路径终扫（两轮第二环境用户名、本机盘符路径、下载目录模式） | 提交材料零残留（2026-08-12 补扫另修复 3 处内部文档，见补充小节） |
 | 任务 3 数据与 `examples/case_03_observation_review.json` 逐字段比对 | 一致（含 observer_notes 全文与 success_rating） |
 | 8c331c0..0f94ec6 差异复核 | 7 文件，无 `.py`，与注释表述一致 |
 | 脱敏后日志可读性抽查 | 行结构完整，仅路径替换为占位符 |
@@ -47,3 +47,23 @@
 2. 负责人签署三份 `human_confirmation.md`。
 3. 预约外部科学复核人。
 4. P4 材料分工定稿（写作工具链、主笔、对照实验素材）。
+
+---
+
+## 五、2026-08-12 补充：脱敏补漏批次（纯文档）
+
+对上一批"全仓零残留"结论做独立复核时，把扫描模式扩展到两轮第二环境的
+用户名、用户主目录前缀、下载目录与盘符路径，发现并修复 3 处内部文档残留：
+
+1. `StarPlan/数据验证日志/target_resolve_100x5_test_2026-07-23_final.log`
+   （2 行）：第一次第二环境机器下载目录路径 → `<用户下载目录>`。
+2. `starplan-error-check-and-phase-plan-2026-08-06-...md`：团队机器下载目录
+   路径 → `<用户下载目录>`。
+3. `starplan-skill-package-full-review-2026-08-03.md`：团队机器下载目录
+   路径 → `<用户下载目录>`。
+
+同时修正本报告"零残留"表述（避免把扫描模式字面量当作残留），并刷新
+`starplan-loop-project-plan.md` 状态行（三份人工确认已签名，剩余外部复核）。
+
+验证：全仓终扫（用户主目录前缀、两轮用户名、下载目录、盘符路径模式）无真实
+个人路径命中；`git diff --check` 干净；本批无代码与测试改动。
