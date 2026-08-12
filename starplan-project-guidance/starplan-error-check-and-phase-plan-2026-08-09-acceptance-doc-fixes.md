@@ -67,3 +67,17 @@
 
 验证：全仓终扫（用户主目录前缀、两轮用户名、下载目录、盘符路径模式）无真实
 个人路径命中；`git diff --check` 干净；本批无代码与测试改动。
+
+## 六、2026-08-12 补充：QoderWork 录屏准备（Skill 已装 + 录屏脚本定稿）
+
+推进 P2 问题 4（实际加载/调用/录屏证据）：
+
+- 本机确认：QoderWork CN 已安装；StarPlan Skill 已复制到
+  `~/.qoderwork/skills/starplan-loop/SKILL.md`；项目 venv 就绪
+  （astropy 8.0.1 / astroplan 0.10.1）；MCP 服务尚未配置（需在应用内
+  通过"粘贴 JSON 配置"添加，属录屏前准备）。
+- 新增 `evidence/qoderwork_recording_script.md`：验收标准、MCP 配置模板、
+  三组 canonical 任务 prompt（任务三为 19:30 版）、6–8 分钟分镜表、
+  录屏后检查清单与常见问题。
+
+本批为环境准备 + 纯文档，无代码与测试改动；`git diff --check` 干净。
