@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "built_at": "2026-08-13T23:40:00+08:00",
+  "purpose": "真实 Qwen/百炼在线调用证据补充包：结构化入口 ExpressionPlan 交付 + Chat 工具编排与幻觉拦截。主证据包（evidence/case_XX）保持离线确定性基线用于可复现性。",
+  "network": "通过本地代理访问 dashscope（HTTPS_PROXY=http://127.0.0.1:7897），未写入任何密钥。",
+  "entries": {
+    "case_01_live_expression_plan": {
+      "run_id": "live_case1_20260813",
+      "input": "examples/case_01_m31_jinan.json",
+      "model": "qwen3.7-max",
+      "validation_status": "passed",
+      "delivery_status": "qwen_expression_plan",
+      "qwen_used": true,
+      "model_called": true,
+      "model_call_count": 1,
+      "file_count": 18,
+      "sha256_prefix": {
+        "input.json": "296ade336a450971",
+        "resolved_target.json": "fbc9f5187346b60d",
+        "plan.json": "55259ca5181cee3c",
+        "observability.csv": "ff8abbce64d5a55b",
+        "visibility_curve.png": "a3b6c9f023343fe1",
+        "claims.json": "63d513b6f52c5fe2",
+        "expression_plan.json": "4129817b98a96852",
+        "render_trace.json": "291f0eb704e50e28",
+        "rendered_document.json": "875e5b5b62e1caa2",
+        "sentence_claim_map.json": "667092927b3fe827",
+        "outreach_pack.md": "bdf46f0aa3769bde",
+        "outreach_pack_facilitator.md": "bdf46f0aa3769bde",
+        "outreach_pack_learner.md": "06162938ca6e8602",
+        "validation_report.md": "28441bf0a01360c4",
+        "calculation_manifest.json": "423b5bf1977c003a",
+        "model_call_log.jsonl": "b025e210663f9cdb",
+        "state_log.json": "2f1d5c48f306923f",
+        "run_outcome.json": "39c8557639fc76db"
+      }
+    },
+    "chat_demo_live": {
+      "run_id": "live_chat_20260813",
+      "input": "自然语言：'我们天文社计划2026年10月17日晚上在济南四门塔组织一次M31观测活动……'",
+      "tools_called": [
+        "target_resolve",
+        "resolve_location",
+        "observability_plan",
+        "outreach_pack"
+      ],
+      "model_call_count": 4,
+      "hallucination_blocked": true,
+      "validation_status": "passed",
+      "file_count": 7,
+      "sha256_prefix": {
+        "chat_conversation.json": "f3813e192d0739e1",
+        "model_call_log.jsonl": "3e91699444ab0206",
+        "run_outcome.json": "e567697258c7afad",
+        "calculation_manifest.json": "40f25a2f1c9c43e8",
+        "outreach_pack.md": "debae85ad8006b3c",
+        "validation_report.md": "810eb7f2ca2c5482",
+        "observability.csv": "ff8abbce64d5a55b"
+      }
+    }
+  }
+}

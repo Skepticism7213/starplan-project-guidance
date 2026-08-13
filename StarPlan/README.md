@@ -168,7 +168,6 @@ StarPlan/
     QODERWORK_MCP.md          # P2: MCP 接入说明与推荐对话
   qoderwork-安装演示.md         # P2: 安装、三组任务演示与录屏凭证指南
   runs/                        # 运行输出（gitignore）
-  docs/
 ```
 
 ## 四个核心 Skill
@@ -304,13 +303,19 @@ P0 Runtime Contract Closure（R1-R3）已在独立分支完成本地验收：Cha
 - `not_observable_reason` 优先级：latitude → no_astronomical_night → altitude → moonlight
 - 复盘 trace schema 2.0：所有条目使用稳定 ID（cause_id/deviation_id/source_cause_ids）
 
+**真实 Qwen 在线调用证据（2026-08-13 固化，见 `../evidence/online_qwen_evidence/`）：**
+
+- 结构化入口案例 1（qwen3.7-max）：ExpressionPlan 通过验证并交付（`delivery=qwen_expression_plan`，`model_called=true`），产物含真实 `type=model_call` 审计条目。
+- Chat 工具编排（自然语言触发）：Qwen 完成 target_resolve → resolve_location → observability_plan → outreach_pack 共 4 次工具调用；原文中 3 个不可溯源数值被幻觉核查阻断，最终输出为 Claim 渲染（`hallucination_blocked=true`）。
+- 主证据包（`evidence/case_XX`）仍保持离线确定性基线（可复现性），两层证据关系见 `evidence/online_qwen_evidence/README.md`。
+
 **尚未完全闭合的项目（诚实标注）：**
 
 - 复盘 Qwen 完整 ID-only 协议（候选原因模板库 + 建议模板库）未实现；当前版本默认不调用 Qwen，保留 helper 仅供 P1 协议实现
 - review report 未使用 RenderedDocument + 双向覆盖门禁（outreach 已实现）
 - 天气 Claim 接入后需恢复具体温度显示（当前为非事实化操作指令）
 - 六类终态参数化 E2E 矩阵仍需在独立环境复跑确认；本地 R1-R3 已有真实入口对抗测试
-- 真实在线验证依赖百炼 Key 的授权模型与端点（sk-ws- Key 通常需兼容端点）；现场演示前须用团队实际 Key 复跑并录制调用凭证
+- QoderWork 实际加载、7 个 MCP 工具确认与三任务录屏（6–8 分钟）仍未完成；现场演示前须按 `qoderwork-安装演示.md` 录制调用凭证
 
 ## 赛项信息
 

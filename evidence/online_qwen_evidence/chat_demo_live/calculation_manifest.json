@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "run_id": "live_chat_20260813",
+  "timestamp": "2026-08-13 23:46:18.355340+08:00",
+  "input": {
+    "user_text": "我们天文社计划2026年10月17日晚上在济南四门塔组织一次M31观测活动，受众是社团新成员，用双筒望远镜，帮我安排一下，并给我一份科普讲解要点。",
+    "mode": "chat"
+  },
+  "target": {
+    "standard_name": "M31",
+    "ra_deg": 10.6847,
+    "dec_deg": 41.2688,
+    "source": "built_in_catalog_v1"
+  },
+  "location": {
+    "key": "济南_四门塔",
+    "name": "四门塔景区观星点",
+    "city": "济南",
+    "latitude": 36.49,
+    "longitude": 117.18,
+    "elevation_m": 300,
+    "timezone": "Asia/Shanghai",
+    "notes": "济南南部山区，光污染较低，适合深空观测"
+  },
+  "tools": {
+    "astropy_version": "8.0.1",
+    "astroplan_version": "0.10.1",
+    "python_version": "3.13.7"
+  },
+  "model": {
+    "provider": "阿里云百炼",
+    "model_name": "qwen3.7-max",
+    "model_version": null,
+    "called": true
+  },
+  "constraints_applied": {
+    "astronomy_runtime_policy": "offline_bundled_data",
+    "refraction_policy": "astropy_default (pressure=0, no atmospheric refraction)"
+  },
+  "intermediate_files": [
+    "claims.json",
+    "expression_plan.json",
+    "model_call_log.jsonl",
+    "observability.csv",
+    "outreach_pack.md",
+    "rendered_document.json",
+    "render_trace.json",
+    "sentence_claim_map.json",
+    "visibility_curve.png"
+  ],
+  "manual_overrides": [],
+  "validation_status": "passed",
+  "validation_issues": [],
+  "qwen_used": false
+}

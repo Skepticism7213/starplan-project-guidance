@@ -37,15 +37,17 @@
 开始任何修改前，完整读取以下文件：
 
 1. 根目录 agents.md
-2. starplan-project-guidance/starplan-loop-project-plan.md
-3. starplan-project-guidance/starplan-error-check-and-phase-plan-2026-08-02-project-plan-competition-reset.md
-4. starplan-project-guidance/starplan-error-check-and-phase-plan-2026-08-02-competition-priority-live-demo-recheck.md
-5. starplan-project-guidance/starplan-error-check-and-phase-plan-2026-08-02-phase-a-d-independent-recheck.md
-6. starplan-project-guidance/starplan-qoderwork-transfer-log.md
-7. StarPlan/README.md
-8. StarPlan/skills.yaml
+2. starplan-project-guidance/starplan-loop-project-plan.md（唯一执行基线）
+3. starplan-project-guidance/starplan-loop-competition-enhancements.md
+4. starplan-project-guidance/starplan-qoderwork-transfer-log.md
+5. starplan-project-guidance/starplan-transfer-log-diff.md
+6. starplan-project-guidance/starplan-skill-package-full-review-2026-08-03.md（赛题对照与现状结论）
+7. starplan-project-guidance/starplan-judge-perspective-improvement-report-2026-08-13.md（评委视角缺口清单）
+8. starplan-project-guidance/archive/ 内历史报告（追溯问题来源用，不覆盖当前基线）
+9. StarPlan/README.md
+10. StarPlan/skills.yaml
 
-如果文档冲突，以 project plan 为准。`phase-a-d-completion` 只作为历史修复记录，不能作为当前已验收证明。
+如果文档冲突，以 project plan 为准。archive/ 内的历史阶段报告只作为修复记录保留，不能作为当前已验收证明。
 
 三、Git 和协作前置门禁
 

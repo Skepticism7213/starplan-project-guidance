@@ -1,0 +1,27 @@
+[
+  {
+    "state": "received",
+    "timestamp": "2026-08-13T23:45:16.382354+08:00",
+    "note": "input target=M31"
+  },
+  {
+    "state": "input_validated",
+    "timestamp": "2026-08-13T23:45:16.383213+08:00",
+    "note": "StarPlanInput schema validated"
+  },
+  {
+    "state": "ready_to_compute",
+    "timestamp": "2026-08-13T23:45:16.387066+08:00",
+    "note": "location=四门塔景区观星点"
+  },
+  {
+    "state": "computed_observable",
+    "timestamp": "2026-08-13T23:45:17.914354+08:00",
+    "note": "peak_alt=85.0"
+  },
+  {
+    "state": "rendered",
+    "timestamp": "2026-08-13T23:45:35.650514+08:00",
+    "note": "all outputs written"
+  }
+]

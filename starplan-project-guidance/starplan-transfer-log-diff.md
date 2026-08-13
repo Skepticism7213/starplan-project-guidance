@@ -124,3 +124,18 @@
 - 官方截止：2026-09-05 00:00:00（北京时间）。
 - 团队内部硬截止：2026-09-01 00:00:00（北京时间），预留 4 天缓冲处理提交包问题。
 - 倒排阶段 P5 冻结日为 08-31，09-01 至 09-05 仅允许提交包修复，不再加功能。
+
+## 10. 2026-08-13 报名确认、文档漂移修复与真实 Qwen 证据固化
+
+本轮由外部评委视角审查驱动，更新 project plan、两个 README 与 kickoff prompt，并新增真实 Qwen 在线调用证据；未改动任何核心代码。
+
+| 项目 | 旧基线 | 2026-08-13 当前基线 | 处理结果 |
+|---|---|---|---|
+| 报名状态 | 多处标注“需确认是否完成官网报名（2026-06-30 截止，逾期不可补）” | 团队已完成官网报名（含盖章上传），2026-08-13 由团队成员确认 | 已写入 project plan §14 已确认 |
+| 官方截止日期 | 已核验为 2026-09-05 | 保持不变（负责人 08-05 核验 + 08-13 再确认） | 无需改动 |
+| P3 人工确认签名 | “剩余三份人工确认签名” | 三份 human_confirmation.md 已于 2026-08-09 由负责人签名 | project plan 头部状态行已修正 |
+| 真实 Qwen 调用证据 | 三案例证据包全部离线（delivery=template，无 model_call 条目） | 新增 evidence/online_qwen_evidence/：案例 1 delivery=qwen_expression_plan（1 次真实调用）；Chat 演示 4 次工具编排 + 3 个不可溯源数值被幻觉核查阻断 | StarPlan/README.md 与 evidence/README.md 已增加两层证据说明 |
+| 文档时效 | 根 README 仍写“仅规划材料，不含实现”；project plan 头部停留在 08-09；kickoff prompt 引用已归档文件路径 | 根 README 改为实际内容说明；project plan 头部刷新至 08-13；kickoff prompt 阅读清单更新为现行文件 | 已修改 |
+| guidance 目录卫生 | 顶层 22 个文件，含大量已过期阶段报告 | 13 个历史阶段报告移入 archive/，顶层保留 9 个现行文件 | 已用 git mv 移动（未提交） |
+
+本轮同时新增：`starplan-judge-perspective-improvement-report-2026-08-13.md`（评委视角完善报告）、`starplan-error-check-and-phase-plan-2026-08-13-real-qwen-evidence-and-guidance-cleanup.md`（本轮必交报告）与 `starplan-p4-materials-outline-2026-08-13.md`（20 页 PDF 大纲 + 视频脚本骨架，依据负责人答问确定主叙事与页数预算）。

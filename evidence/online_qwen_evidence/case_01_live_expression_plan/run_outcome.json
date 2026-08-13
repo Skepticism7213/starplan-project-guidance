@@ -1,0 +1,36 @@
+{
+  "run_id": "live_case1_20260813",
+  "business_status": "observable",
+  "validation_status": "passed",
+  "delivery_status": "qwen_expression_plan",
+  "qwen_used": true,
+  "model_called": true,
+  "model_output_accepted": true,
+  "model_call_count": 1,
+  "model_call_steps": [
+    "expression_plan"
+  ],
+  "claims_registry_hash": "69638ec5b1414ece",
+  "file_hashes": {
+    "plan.json": "4e2a12464fe875aa",
+    "claims.json": "69638ec5b1414ece",
+    "outreach_pack.md": "bdf46f0aa3769bde",
+    "calculation_manifest.json": "e0e7ef6d1df3003e",
+    "render_trace.json": "b0b97d8e2cd4f725"
+  },
+  "validation_issues_count": 0,
+  "state_transitions": 4,
+  "astronomy_runtime": "offline_bundled_data",
+  "stage_timings_ms": {
+    "runtime_policy": 0.095,
+    "target_resolve": 0.942,
+    "observability_plan": 1525.443,
+    "outreach_pack_render": 11.671,
+    "outreach_pack_claim_build": 3.648,
+    "outreach_pack_model_call": 17698.629,
+    "observation_review": 0.0,
+    "delivery_contract": 5.7,
+    "manifest_and_report": 13.53,
+    "total": 19268.056
+  }
+}

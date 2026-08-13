@@ -84,6 +84,15 @@ StarPlan\.venv\Scripts\python.exe -X utf8 StarPlan\scripts\build_evidence_pack.p
 4. 未成年人场景（若适用）单独确认监护人许可、成人陪同、点名流程。
 5. 确认后保留签名，重新提交仓库。
 
+## 真实 Qwen 在线调用证据（补充包）
+
+主证据包的三案例运行于离线确定性模式（`STARPLAN_MODEL_MODE=offline`），用于保证无 Key、无网络环境下的可复现性；"实际使用阿里云 Qwen"的调用凭证单独存放在 **`online_qwen_evidence/`**：
+
+- `case_01_live_expression_plan/`：案例 1 在线运行，Qwen ExpressionPlan 通过验证并交付（`delivery=qwen_expression_plan`，`model_called=true`）。
+- `chat_demo_live/`：自然语言触发，Qwen 完成 4 次工具编排（target_resolve → resolve_location → observability_plan → outreach_pack），且原文中 3 个不可溯源数值被幻觉核查阻断，最终输出为 Claim 渲染。
+
+两层证据的关系、复现命令与哈希见 `online_qwen_evidence/README.md`。
+
 ## 第二环境复跑
 
 在另一台电脑或全新 venv 上按 `StarPlan/README.md` 安装后：

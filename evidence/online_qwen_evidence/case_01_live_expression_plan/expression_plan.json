@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "mode": "qwen_expression_plan",
+  "selected_claims": [
+    {
+      "claim_id": "target.standard_name",
+      "sentence_variant_id": "target_name_v1"
+    },
+    {
+      "claim_id": "target.type",
+      "sentence_variant_id": "target_type_v1"
+    },
+    {
+      "claim_id": "derived.visibility.beginner_friendly",
+      "sentence_variant_id": "beginner_v1"
+    },
+    {
+      "claim_id": "derived.visibility.naked_eye",
+      "sentence_variant_id": "naked_eye_v1"
+    },
+    {
+      "claim_id": "obs.recommended_window",
+      "sentence_variant_id": "window_v1"
+    },
+    {
+      "claim_id": "equipment.binoculars",
+      "sentence_variant_id": "equipment_item_v1"
+    },
+    {
+      "claim_id": "schedule.obs_guide",
+      "sentence_variant_id": "schedule_proc_v1"
+    },
+    {
+      "claim_id": "safety.red_flashlight",
+      "sentence_variant_id": "safety_instruction_v1"
+    }
+  ],
+  "section_order": [
+    "target",
+    "observability",
+    "risk",
+    "actions"
+  ],
+  "tone": "beginner_friendly",
+  "connector_ids": []
+}
