@@ -316,13 +316,13 @@
     {
       "block_id": "talking_points.14",
       "section": "talking_points",
-      "final_text": "月球与目标的最小角距离为 102.6°",
+      "final_text": "月球与目标的最小角距离为 106.3°",
       "claim_ids": [
         "moon.separation"
       ],
       "variant_id": "moon_sep_v1",
       "render_mode": "claim_variant",
-      "text_hash": "36dde35cf568"
+      "text_hash": "30ec73e4eb6d"
     },
     {
       "block_id": "equipment.0",

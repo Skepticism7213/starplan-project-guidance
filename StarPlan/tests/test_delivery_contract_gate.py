@@ -288,3 +288,33 @@ class TestBidirectionalCoverage:
         assert not bidir_errors, (
             f"Not-observable bidirectional failed: {[e.message for e in bidir_errors[:5]]}"
         )
+
+
+def test_extra_view_markdown_tamper_is_blocked(tmp_path):
+    """5.3: facilitator/learner Markdown must be covered by bidirectional validation."""
+    from starplan_skills.target_resolve import resolve_target
+    from starplan_skills.observability_plan import compute_observability
+    from starplan_skills.outreach_pack import generate_outreach_pack
+
+    t = resolve_target("M31")
+    loc = {"name": "Jinan", "latitude": 36.65, "longitude": 117.0, "elevation": 50}
+    obs = compute_observability(t.ra_deg, t.dec_deg, t.standard_name, loc, ["2026-10-17", "2026-10-17"])
+    run_dir = tmp_path / "views"
+    run_dir.mkdir()
+    generate_outreach_pack(
+        t, obs, "astronomy club", "binoculars", run_dir=run_dir, use_qwen=False,
+        requested_views=["organizer", "facilitator", "learner"],
+    )
+
+    (run_dir / "outreach_pack_facilitator.md").write_text(
+        "# Tampered fact: peak altitude 999 degrees\n", encoding="utf-8"
+    )
+
+    rendered_doc = RenderedDocument.from_dict(
+        json.loads((run_dir / "rendered_document.json").read_text(encoding="utf-8"))
+    )
+    claims_builder = AllowedClaimsBuilder(t, obs, "Jinan", "astronomy club", "binoculars")
+    claims_builder.build()
+    result = validate_delivery_contract(run_dir, rendered_doc, claims_builder)
+    assert not result.passed
+    assert any("facilitator" in e.message for e in result.errors)

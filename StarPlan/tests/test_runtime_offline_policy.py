@@ -200,3 +200,11 @@ class TestLeapSecondPolicyR06:
             f"Leap policy marker missing.\n"
             f"stdout: {result.stdout[-500:]}\nstderr: {result.stderr[-500:]}"
         )
+
+
+def test_outreach_qwen_available_false_in_offline_mode(monkeypatch):
+    """5.6: offline mode must not attempt Qwen even when a key is present."""
+    monkeypatch.setenv("STARPLAN_MODEL_MODE", "offline")
+    monkeypatch.setenv("DASHSCOPE_API_KEY", "sk-test-not-used")
+    from starplan_skills.outreach_pack import _qwen_available
+    assert _qwen_available() is False

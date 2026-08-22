@@ -15,7 +15,7 @@ observation request
 
 ## Contents
 
-- [`StarPlan/`](StarPlan/) - the Skills package implementation: 4 core Skills (`target_resolve`, `observability_plan`, `outreach_pack`, `observation_review`), the `starplan.run` orchestrator, Claim-based hallucination-prevention architecture, tests (242 passing offline), QoderWork skill + MCP stdio adapter, examples, and Windows bootstrap scripts. See its `README.md`.
+- [`StarPlan/`](StarPlan/) - the Skills package implementation: 4 core Skills (`target_resolve`, `observability_plan`, `outreach_pack`, `observation_review`), the `starplan.run` orchestrator, Claim-based hallucination-prevention architecture, tests (248 passing offline after v0.9.1 hardening), QoderWork skill + MCP stdio adapter, examples, and Windows bootstrap scripts. See its `README.md`.
 - [`evidence/`](evidence/) - the P3 evidence pack: three canonical run records (offline deterministic baseline), second-environment reproduction and license inventory, and `online_qwen_evidence/` with real DashScope/Qwen call evidence.
 - [`starplan-project-guidance/`](starplan-project-guidance/) - project plan, competition enhancements, Qwen startup prompt, transfer log and diff, and phase-plan reports (historical reports live in its `archive/` subdirectory).
 - [`AGENTS.md`](AGENTS.md) - repository conventions and document source-of-truth rules.

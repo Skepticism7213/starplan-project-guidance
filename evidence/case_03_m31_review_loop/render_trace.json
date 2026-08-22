@@ -323,8 +323,8 @@
     },
     {
       "sentence_id": "s028",
-      "text_hash": "36dde35cf568",
-      "text": "月球与目标的最小角距离为 102.6°",
+      "text_hash": "30ec73e4eb6d",
+      "text": "月球与目标的最小角距离为 106.3°",
       "claim_ids": [
         "moon.separation"
       ],

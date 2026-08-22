@@ -186,3 +186,25 @@ def test_schedule_claims_variant_allowlist_tightened():
     assert cleanup is not None
     assert "schedule_twilight_end_v1" in cleanup.allowed_variant_ids
     assert "schedule_obs_start_v1" not in cleanup.allowed_variant_ids
+
+
+def test_cross_semantic_variants_removed_from_numeric_and_blocking_claims():
+    """5.5: numeric/blocking claims must not allow cross-semantic sentence variants."""
+    builder = _sample_builder()
+    peak = builder.get_claim("obs.peak_altitude")
+    window = builder.get_claim("obs.recommended_window")
+    assert peak is not None and "schedule_obs_start_v1" not in peak.allowed_variant_ids
+    assert window is not None and "schedule_obs_start_v1" not in window.allowed_variant_ids
+
+    from starplan_skills.target_resolve import resolve_target
+    from starplan_skills.observability_plan import compute_observability
+    t = resolve_target("M42")
+    loc = {"name": "Jinan", "latitude": 36.65, "longitude": 117.0, "elevation": 50}
+    obs = compute_observability(
+        t.ra_deg, t.dec_deg, t.standard_name, loc, ["2026-07-25", "2026-07-25"],
+        _allow_alternatives=False,
+    )
+    blocking_builder = AllowedClaimsBuilder(t, obs, "Jinan", "astronomy club", "binoculars")
+    blocking_builder.build()
+    blocking = blocking_builder.get_claim("blocking.reason")
+    assert blocking is not None and "target_name_not_obs_v1" not in blocking.allowed_variant_ids

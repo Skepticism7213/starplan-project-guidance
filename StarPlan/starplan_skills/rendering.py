@@ -205,60 +205,6 @@ def render_deterministic_fallback(
     return result
 
 
-def render_not_observable_fallback(
-    claims_builder: AllowedClaimsBuilder,
-    audience: str = "general",
-) -> RenderResult:
-    """Render talking points for the not-observable branch.
-
-    Uses only target identity claims (no observability data since there is none).
-    """
-    result = RenderResult(fallback_used=True, fallback_reason="not_observable_branch")
-
-    # For not-observable, only render target identity + status
-    not_obs_order = [
-        "target.standard_name",
-        "target.type",
-        "target.constellation",
-        "target.visual_magnitude",
-        "obs.is_observable",
-    ]
-
-    for claim_id in not_obs_order:
-        claim = claims_builder.get_claim(claim_id)
-        if claim is None:
-            continue
-        if claim.claim_type in (ClaimType.PROHIBITED, ClaimType.UNCONFIRMED):
-            continue
-        if not claim.allowed_variant_ids:
-            continue
-
-        # Use not-observable-specific variant for target name to avoid
-        # observation language like "今晚我们要观测的是"
-        if claim_id == "target.standard_name":
-            variant_id = "target_name_not_obs_v1"
-        else:
-            variant_id = _pick_variant_for_audience(claim.allowed_variant_ids, audience)
-        if not variant_id:
-            continue
-        text = render_sentence(variant_id, claim.display_value)
-        if text is None:
-            continue
-
-        variant_info = SENTENCE_VARIANTS.get(variant_id, {})
-        section = variant_info.get("section", "target")
-
-        result.sentences.append(RenderedSentence(
-            text=text,
-            claim_ids=[claim.claim_id],
-            variant_id=variant_id,
-            section=section,
-        ))
-        result.claims_rendered.append(claim.claim_id)
-
-    return result
-
-
 # ── P1-2: Unified Section Renderer ──────────────────
 # All user-visible text is rendered from Claims + variants.
 # outreach_pack.py only organizes layout from these results.

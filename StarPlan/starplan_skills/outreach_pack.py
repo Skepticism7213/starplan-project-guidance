@@ -408,7 +408,9 @@ def _write_render_trace_from_document(
 
 
 def _qwen_available() -> bool:
-    """Check if DASHSCOPE_API_KEY is configured and usable."""
+    """Check if DASHSCOPE_API_KEY is configured and online mode is allowed."""
+    if os.getenv("STARPLAN_MODEL_MODE", "online") == "offline":
+        return False
     api_key = os.getenv("DASHSCOPE_API_KEY")
     return bool(api_key) and api_key != "your_api_key_here"
 

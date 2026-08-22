@@ -206,3 +206,29 @@ class TestChatBlockedContract:
         # Must contain the safety notice
         assert "阻断" in blocked_msg
         assert "validation_report" in blocked_msg
+
+
+def test_blocked_deletes_all_outreach_markdown_views(tmp_path):
+    """5.2: BLOCKED runs must remove organizer/facilitator/learner Markdown files."""
+    from starplan_skills import runner
+    from starplan_skills.expression_validator import ValidationResult, ValidationIssue
+
+    run_dir = tmp_path / "blocked_views"
+
+    def fake_get_run_dir(run_id):
+        run_dir.mkdir(parents=True, exist_ok=True)
+        return run_dir
+
+    failed_result = ValidationResult(
+        passed=False,
+        issues=[ValidationIssue(
+            step=3, step_name="claim_exists", severity="error",
+            message="Simulated: delivery contract failed")],
+    )
+
+    with patch("starplan_skills.runner.get_run_dir", side_effect=fake_get_run_dir), \
+         patch("starplan_skills.expression_validator.validate_delivery_contract", return_value=failed_result):
+        result = runner.run_starplan(CASE_M31, run_id="blocked_views")
+
+    assert result["outreach_pack"] is None
+    assert list(run_dir.glob("outreach_pack*.md")) == []

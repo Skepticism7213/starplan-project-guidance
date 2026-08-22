@@ -244,6 +244,19 @@ python scripts/run_case.py examples/case_03_observation_review.json
 
 检查每个 `runs/` 子目录是否包含完整输出文件。
 
+## v0.9.1 可靠性加固（2026-08-22）
+
+- Chat 坐标来源守卫升级为 fail-closed：未调用 `resolve_location` 或坐标与工具结果偏差超过 0.01° 时，交付被阻断。
+- BLOCKED 时删除全部 `outreach_pack*.md` 三视图，而不仅是主视图。
+- facilitator/learner 分视图 Markdown 纳入与主视图相同的双向覆盖校验。
+- Claim 变体白名单收紧：数值 Claim 不再允许 `schedule_obs_start_v1`，阻断原因 Claim 不再允许 `target_name_not_obs_v1`。
+- 离线模式不再尝试调用 Qwen；月光最小角距只统计月球在地平线以上的样本。
+- MCP `starplan.run` 的 `inputSchema` 改为 Pydantic 生成的完整 StarPlanInput JSON Schema。
+- 删除未使用的 `validation.py`、`render_not_observable_fallback`、`moon_target_apparent_separation`；新增 `pyproject.toml`、`LICENSE`、`requirements.lock.txt`。
+- 证据哈希比较与证据包重建统一按 LF 归一化，配合 `.gitattributes` 实现跨平台 STRICT 字节比较。
+- `_save_curve` 在无中文字体环境自动改用英文标签，避免缺字形告警。
+- 目标解析对唯一高置信别名（如“天狼”）自动确认；SKILL.md 明确未收录目标（行星/流星雨）会如实返回未找到。
+
 ## 架构验收状态（2026-08-03 更新）
 
 基于 2026-08-01 独立审计报告（6 CRITICAL + 4 WARNING），Phase A-D 修复已完成：
@@ -257,7 +270,7 @@ python scripts/run_case.py examples/case_03_observation_review.json
 
 P0 Runtime Contract Closure（R1-R3）已在独立分支完成本地验收：Chat/结构化入口的模型证据损坏会 fail-closed，Claims 磁盘篡改经过交付合同门禁，Review 默认 deterministic-only，直接 `observability_plan` 记录离线运行策略。
 
-离线回归（即使本机存在 `.env` 也禁止联网）应先设置 `STARPLAN_MODEL_MODE=offline`，再执行 `python -X utf8 -m pytest tests -p no:capture --ignore=tests/test_qwen_integration.py -q`；最近一次本地结果为 **242 passed, 0 failed, 0 skipped**。需要真实百炼 API 的在线测试单独执行；无 Key 的环境可能显示 9 skipped，有 Key 但未隔离时会尝试联网。完整复现边界见 `../starplan-project-guidance/starplan-error-check-and-phase-plan-2026-08-03-local-reproducibility-recheck.md`。
+离线回归（即使本机存在 `.env` 也禁止联网）应先设置 `STARPLAN_MODEL_MODE=offline`，再执行 `python -X utf8 -m pytest tests -p no:capture --ignore=tests/test_qwen_integration.py -q`；v0.9.1 最近一次本地结果为 **248 passed, 0 failed, 0 skipped**（新增坐标守卫阻断、分视图双向覆盖、变体白名单、离线模型门禁等 6 项回归）。需要真实百炼 API 的在线测试单独执行；无 Key 的环境可能显示 9 skipped，有 Key 但未隔离时会尝试联网。完整复现边界见 `../starplan-project-guidance/starplan-error-check-and-phase-plan-2026-08-03-local-reproducibility-recheck.md`。
 
 **2026-08-03 在线修复（v0.6.0）：**
 

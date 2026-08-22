@@ -8,27 +8,27 @@
   "model_output_accepted": false,
   "model_call_count": 0,
   "model_call_steps": [],
-  "claims_registry_hash": "9e54a505c1a8e296",
+  "claims_registry_hash": "da0a48e476fc0b4f",
   "file_hashes": {
-    "plan.json": "4dda64845aa57241",
-    "claims.json": "9e54a505c1a8e296",
-    "outreach_pack.md": "7eab61760a8adc72",
-    "calculation_manifest.json": "e1ee41f99c012c41",
-    "render_trace.json": "669b70ec53e7ded3"
+    "plan.json": "cf762e95918fa6c8",
+    "claims.json": "da0a48e476fc0b4f",
+    "outreach_pack.md": "4c9c3c34e6b60bcc",
+    "calculation_manifest.json": "6a046af772eb20c0",
+    "render_trace.json": "5d40836b78707a8c"
   },
   "validation_issues_count": 0,
   "state_transitions": 4,
   "astronomy_runtime": "offline_bundled_data",
   "stage_timings_ms": {
     "runtime_policy": 0.002,
-    "target_resolve": 1.134,
-    "observability_plan": 3182.25,
-    "outreach_pack_render": 4.012,
-    "outreach_pack_claim_build": 4.481,
+    "target_resolve": 1.273,
+    "observability_plan": 2602.451,
+    "outreach_pack_render": 1.137,
+    "outreach_pack_claim_build": 4.092,
     "outreach_pack_model_call": 0.0,
     "observation_review": 0.0,
-    "delivery_contract": 4.711,
-    "manifest_and_report": 3.937,
-    "total": 3208.319
+    "delivery_contract": 2.944,
+    "manifest_and_report": 1.131,
+    "total": 2617.054
   }
 }

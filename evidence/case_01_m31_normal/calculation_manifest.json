@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "run_id": "m31_济南-四门塔_20261017_170745",
-  "timestamp": "2026-08-06 13:11:11.248001+08:00",
+  "timestamp": "2026-08-22 20:30:18.116770+08:00",
   "input": {
     "target": "M31",
     "target_type": null,
@@ -59,7 +59,7 @@
   "tools": {
     "astropy_version": "8.0.1",
     "astroplan_version": "0.10.1",
-    "python_version": "3.13.7"
+    "python_version": "3.14.4"
   },
   "model": {
     "provider": "阿里云百炼",
@@ -72,27 +72,30 @@
     "refraction_policy": "astropy_default (pressure=0, no atmospheric refraction)"
   },
   "intermediate_files": [
-    "claims.json",
-    "expression_plan.json",
-    "input.json",
-    "model_call_log.jsonl",
-    "observability.csv",
+    "visibility_curve.png",
+    "calculation_manifest.json",
     "outreach_pack.md",
-    "outreach_pack_facilitator.md",
-    "outreach_pack_learner.md",
-    "plan.json",
-    "rendered_document.json",
-    "rendered_document_facilitator.json",
-    "rendered_document_learner.json",
-    "render_trace.json",
+    "expression_plan.json",
+    "model_call_log.jsonl",
     "render_trace_facilitator.json",
-    "render_trace_learner.json",
-    "resolved_target.json",
-    "sentence_claim_map.json",
-    "sentence_claim_map_facilitator.json",
+    "outreach_pack_facilitator.md",
+    "plan.json",
+    "validation_report.md",
+    "rendered_document.json",
     "sentence_claim_map_learner.json",
+    "observability.csv",
+    "rendered_document_learner.json",
+    "sentence_claim_map.json",
+    "input.json",
+    "render_trace.json",
+    "rendered_document_facilitator.json",
+    "run_outcome.json",
+    "resolved_target.json",
+    "outreach_pack_learner.md",
+    "sentence_claim_map_facilitator.json",
     "state_log.json",
-    "visibility_curve.png"
+    "render_trace_learner.json",
+    "claims.json"
   ],
   "manual_overrides": [],
   "validation_status": "passed",

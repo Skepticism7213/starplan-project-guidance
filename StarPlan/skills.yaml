@@ -4,7 +4,7 @@
 
 project:
   name: "StarPlan Loop"
-  version: "0.9.0"
+  version: "0.9.1"
   description: "面向 AI 的校园天文观测与科普实训闭环 Skills 包（Claim 证据链 + 现实活动时段 + 三视图 + 未成年人安全 + 可执行下一轮输入 + QoderWork MCP 交付）"
 
 skills:
@@ -177,7 +177,7 @@ orchestrator:
 
 delivery:
   qoderwork:
-    version: "0.9.0"
+    version: "0.9.1"
     skill_dir: "qoderwork-skill/"
     description: "QoderWork 应用内挂载的 SKILL.md（name=starplan-loop），负责触发识别、编排与转达；QoderWork 本体即 Qwen 语言层，无需在仓库或 MCP 配置中填写 API Key"
     mcp_adapter: "scripts/starplan_mcp_server.py"

@@ -34,12 +34,17 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 from starplan_skills.astro_runtime import configure_astronomy_runtime
 from starplan_skills.runner import run_starplan
+from starplan_skills.schemas import StarPlanInput
 
 SERVER_NAME = "starplan"
-SERVER_VERSION = "0.9.0"
+SERVER_VERSION = "0.9.1"
 PROTOCOL_VERSION = "2024-11-05"
 
 configure_astronomy_runtime()
+
+# Full Pydantic-generated JSON Schema for the unified entry tool.
+_STARPLAN_INPUT_SCHEMA = StarPlanInput.model_json_schema()
+_STARPLAN_INPUT_SCHEMA.pop("title", None)
 
 
 @contextlib.contextmanager
@@ -81,8 +86,8 @@ _TOOLS: list[dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "input": {
-                    "type": "object",
-                    "description": "统一 StarPlanInput：target, location 或 location_detail, date_range, audience, equipment, goal, constraints, activity_preferences, audience_profile, observation_log",
+                    **_STARPLAN_INPUT_SCHEMA,
+                    "description": "统一 StarPlanInput 完整 Schema（由 Pydantic 生成）：target, location 或 location_detail, date_range, audience, equipment, goal, constraints, activity_preferences, audience_profile, observation_log",
                 },
                 "run_id": {"type": "string"},
             },

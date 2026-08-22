@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "run_id": "m42_济南-四门塔_20260725_172320",
-  "timestamp": "2026-08-06 13:11:14.461545+08:00",
+  "timestamp": "2026-08-22 20:30:20.735931+08:00",
   "input": {
     "target": "M42",
     "target_type": null,
@@ -45,7 +45,7 @@
   "tools": {
     "astropy_version": "8.0.1",
     "astroplan_version": "0.10.1",
-    "python_version": "3.13.7"
+    "python_version": "3.14.4"
   },
   "model": {
     "provider": "阿里云百炼",
@@ -58,19 +58,22 @@
     "refraction_policy": "astropy_default (pressure=0, no atmospheric refraction)"
   },
   "intermediate_files": [
-    "claims.json",
-    "expression_plan.json",
-    "input.json",
-    "model_call_log.jsonl",
-    "observability.csv",
+    "visibility_curve.png",
+    "calculation_manifest.json",
     "outreach_pack.md",
+    "expression_plan.json",
+    "model_call_log.jsonl",
     "plan.json",
+    "validation_report.md",
     "rendered_document.json",
-    "render_trace.json",
-    "resolved_target.json",
+    "observability.csv",
     "sentence_claim_map.json",
+    "input.json",
+    "render_trace.json",
+    "run_outcome.json",
+    "resolved_target.json",
     "state_log.json",
-    "visibility_curve.png"
+    "claims.json"
   ],
   "manual_overrides": [],
   "validation_status": "passed",

@@ -117,10 +117,13 @@ def resolve_target(
         )
 
     # Case: single clear match
-    # Auto-confirm if best >= 0.9 AND (no competitor OR second < 0.5 OR gap >= 0.08)
+    # Auto-confirm if best >= 0.9 AND (no competitor OR second < 0.5 OR gap >= 0.08),
+    # or if there is exactly one high-confidence candidate (e.g. alias substring
+    # such as "天狼" -> Sirius) at score >= 0.8.
     best_score, best_entry = scored[0]
     second_score = scored[1][0] if len(scored) >= 2 else 0.0
-    if best_score >= 0.9 and (second_score < 0.5 or (best_score - second_score) >= 0.08):
+    single_high_confidence = len(scored) == 1 and best_score >= 0.8
+    if (best_score >= 0.9 and (second_score < 0.5 or (best_score - second_score) >= 0.08)) or single_high_confidence:
         return ResolvedTarget(
             standard_name=best_entry["standard_name"],
             aliases=best_entry.get("aliases", []),

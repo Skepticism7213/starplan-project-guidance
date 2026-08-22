@@ -595,6 +595,50 @@ def _validate_extra_views(run_dir, claims_builder) -> list[ValidationIssue]:
                     severity="error",
                     message=f"View '{view}' trace invalid: {exc}",
                 ))
+
+        # D5-style bidirectional coverage for the user-visible per-view Markdown.
+        # The main outreach_pack.md is already covered by validate_delivery_contract;
+        # facilitator/learner views must be held to the same evidence boundary.
+        md_path = run_dir / f"outreach_pack_{view}.md"
+        if not md_path.exists():
+            issues.append(ValidationIssue(
+                step=5, step_name="extra_view_markdown_missing",
+                severity="error",
+                message=f"View '{view}' Markdown missing: {md_path.name}",
+            ))
+            continue
+        try:
+            view_md = md_path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError) as exc:
+            issues.append(ValidationIssue(
+                step=5, step_name="extra_view_markdown_readable",
+                severity="error",
+                message=f"View '{view}' Markdown unreadable: {exc}",
+            ))
+            continue
+
+        view_facts = _extract_atomic_facts(view_md)
+        doc_texts = {b.final_text for b in doc.all_blocks}
+        trace_texts = {
+            entry.get("text", "")
+            for entry in json.loads(trace_path.read_text(encoding="utf-8")).get("sentences", [])
+            if entry.get("text")
+        }
+
+        for text in doc_texts:
+            if text and text not in view_facts:
+                issues.append(ValidationIssue(
+                    step=5, step_name="extra_view_doc_to_md",
+                    severity="error",
+                    message=f"View '{view}' block text not found in Markdown: '{text[:60]}...'",
+                ))
+        for fact in view_facts:
+            if fact not in doc_texts and fact not in trace_texts:
+                issues.append(ValidationIssue(
+                    step=5, step_name="extra_view_md_to_doc",
+                    severity="error",
+                    message=f"View '{view}' Markdown fact not in rendered document/trace: '{fact[:60]}...'",
+                ))
     return issues
 
 

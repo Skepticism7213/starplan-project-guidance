@@ -1,7 +1,7 @@
 # Validation Report
 
 **Run ID**: m31_济南-四门塔_20261017_184517_review
-**Timestamp**: 2026-08-06T13:10:45.267057+08:00
+**Timestamp**: 2026-08-22T20:30:21.916126+08:00
 **Business Status**: observable
 **Validation Status**: passed
 **Delivery Status**: template
@@ -32,7 +32,7 @@
 
 - Astropy: 8.0.1
 - astroplan: 0.10.1
-- Python: 3.13.7
+- Python: 3.14.4
 
 ## Conclusion
 

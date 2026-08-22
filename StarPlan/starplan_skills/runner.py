@@ -403,10 +403,12 @@ def run_starplan(
             contract_issues or ["Model call evidence could not be verified"],
         )
         outcome.set_delivery(DeliveryStatus.NOT_DELIVERED)
-        # Remove delivered markdown to prevent leakage
-        md_file = run_dir / "outreach_pack.md"
-        if md_file.exists():
-            md_file.unlink()
+        # Remove every user-facing Markdown view to prevent fact leakage.
+        for md_file in sorted(run_dir.glob("outreach_pack*.md")):
+            try:
+                md_file.unlink()
+            except OSError:
+                pass
         blocked_error_count = len(contract_result.errors) + len(model_log_warnings)
         print(f"  [BLOCKED] Delivery contract failed: {blocked_error_count} errors")
     elif contract_result.warnings:
@@ -1107,8 +1109,12 @@ def run_starplan_chat(
                 )],
             )
 
+    coordinate_source_blocked = coord_warning is not None
     contract_passed = bool(
-        pack_ready and contract_result.passed and not orchestration_incomplete
+        pack_ready
+        and contract_result.passed
+        and not orchestration_incomplete
+        and not coordinate_source_blocked
     )
     if orchestration_incomplete:
         contract_result.issues.append(ValidationIssue(
@@ -1116,6 +1122,13 @@ def run_starplan_chat(
             step_name="chat_round_limit",
             severity="error",
             message="Chat orchestration reached max_tool_rounds before a terminal response",
+        ))
+    if coordinate_source_blocked:
+        contract_result.issues.append(ValidationIssue(
+            step=1,
+            step_name="coordinate_source_guard",
+            severity="error",
+            message=coord_warning,
         ))
 
     # Build final_content from Claim-rendered output only after the complete
@@ -1177,6 +1190,7 @@ def run_starplan_chat(
     verification = {
         "untraceable_numbers": untraceable,
         "coordinate_warning": coord_warning,
+        "coordinate_source_blocked": coordinate_source_blocked,
         "tools_called": [tc.get("tool") for tc in result.get("tool_call_log", []) if isinstance(tc, dict)],
         "passed": contract_passed,
         "delivery": "claim_render" if contract_passed else "blocked",
@@ -1256,8 +1270,7 @@ def run_starplan_chat(
     # artifact as an additional disk-level guard; audit JSON remains available.
     if chat_outcome.validation_status == ValidationStatus.BLOCKED:
         chat_outcome.set_delivery(DeliveryStatus.NOT_DELIVERED, qwen_used=False)
-        md_file = run_dir / "outreach_pack.md"
-        if md_file.exists():
+        for md_file in sorted(run_dir.glob("outreach_pack*.md")):
             try:
                 md_file.unlink()
             except OSError:

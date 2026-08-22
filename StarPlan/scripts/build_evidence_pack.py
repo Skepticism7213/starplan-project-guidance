@@ -147,9 +147,17 @@ _HUMAN_CONFIRMATION_TEMPLATE = """# 人工确认清单：{title}
 
 
 def _sha16(path: Path) -> str:
+    """Return a line-ending-normalized SHA-256 prefix.
+
+    JSON/Markdown generated on Windows may use CRLF while Linux uses LF.
+    Scientific and evidence content is identical; hashing after CRLF->LF
+    normalization makes the comparison independent of checkout platform.
+    """
     h = hashlib.sha256()
     with open(path, "rb") as f:
         for chunk in iter(lambda: f.read(65536), b""):
+            if b"\r\n" in chunk:
+                chunk = chunk.replace(b"\r\n", b"\n")
             h.update(chunk)
     return h.hexdigest()[:16]
 

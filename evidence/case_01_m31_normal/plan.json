@@ -45,7 +45,7 @@
     },
     {
       "time": "2026-10-17T19:43:49.687500",
-      "altitude_deg": 49.93,
+      "altitude_deg": 49.92,
       "azimuth_deg": 66.48,
       "airmass": 1.307,
       "sun_altitude_deg": -27.02,
@@ -54,7 +54,7 @@
     },
     {
       "time": "2026-10-17T19:58:49.687500",
-      "altitude_deg": 52.71,
+      "altitude_deg": 52.7,
       "azimuth_deg": 67.24,
       "airmass": 1.257,
       "sun_altitude_deg": -29.99,
@@ -172,7 +172,7 @@
     {
       "time": "2026-10-17T23:13:49.687500",
       "altitude_deg": 85.04,
-      "azimuth_deg": 353.76,
+      "azimuth_deg": 353.77,
       "airmass": 1.004,
       "sun_altitude_deg": -61.23,
       "moon_altitude_deg": -14.21,
@@ -388,9 +388,9 @@
   "moon_info": {
     "phase_fraction": 0.399,
     "moonrise": null,
-    "moonset": "2026-10-17T21:49:42.971192",
+    "moonset": "2026-10-17T21:49:43.044434",
     "peak_altitude_deg": 20.18,
-    "min_separation_deg": 102.61,
+    "min_separation_deg": 106.27,
     "impact_assessment": "low"
   },
   "alternative_suggestions": [],

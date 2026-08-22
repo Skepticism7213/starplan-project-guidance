@@ -470,3 +470,49 @@ def test_non_default_timezone_keeps_delivery_contract(tmp_path):
     assert result["validation_status"] == "passed"
     assert result["delivery_status"] == "template"
     assert result["outreach_pack"] is not None
+
+
+def test_chat_coordinate_guard_blocks_when_location_tool_skipped(tmp_path):
+    """5.1: Chat must fail closed if observability_plan is called without resolve_location."""
+    from starplan_skills import runner
+
+    run_dir = tmp_path / "chat_no_location"
+    log_path = run_dir / "model_call_log.jsonl"
+
+    def fake_get_run_dir(run_id):
+        run_dir.mkdir(parents=True, exist_ok=True)
+        return run_dir
+
+    def fake_call(**kwargs):
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        log_path.write_text(
+            json.dumps({"type": "model_call", "step": "chat_orchestration_round0",
+                        "model": "qwen-test", "finish_reason": "tool_calls"}, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        target_raw = kwargs["tool_executors"]["target_resolve"](target_name="M31")
+        target = json.loads(target_raw)
+        # Deliberately skip resolve_location and pass guessed coordinates.
+        kwargs["tool_executors"]["observability_plan"](
+            ra_deg=target["ra_deg"], dec_deg=target["dec_deg"], target_name=target["standard_name"],
+            location_name="济南四门塔", latitude=36.49, longitude=117.18,
+            elevation_m=300, date_range=["2026-10-17", "2026-10-17"], equipment="binoculars",
+        )
+        kwargs["tool_executors"]["outreach_pack"](
+            target_name="M31", audience="天文社新成员", equipment="binoculars"
+        )
+        return {"content": "规划完成。", "model": "qwen-test", "tool_calls": None,
+                "finish_reason": "stop", "tool_call_log": [
+                    {"tool": "target_resolve"}, {"tool": "observability_plan"}, {"tool": "outreach_pack"}],
+                "messages": []}
+
+    with patch("starplan_skills.runner.get_run_dir", side_effect=fake_get_run_dir), \
+         patch("starplan_skills.qwen_client.call_qwen_chat", side_effect=fake_call):
+        result = runner.run_starplan_chat("规划一次 M31 观测", run_id="chat_no_location")
+
+    outcome = json.loads((run_dir / "run_outcome.json").read_text(encoding="utf-8"))
+    conversation = json.loads((run_dir / "chat_conversation.json").read_text(encoding="utf-8"))
+    assert result["public_output_validation"] == "blocked"
+    assert outcome["delivery_status"] == "not_delivered"
+    assert conversation["hallucination_verification"]["coordinate_source_blocked"] is True
+    assert "M31" not in result["final_content"]

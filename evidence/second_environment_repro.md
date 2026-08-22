@@ -47,7 +47,7 @@ STARPLAN_MODEL_MODE=offline .venv\Scripts\python -X utf8 -m pytest tests/ -p no:
 - 测试结果：**242 passed / 0 failed / 0 skipped**（112.06s）
 - 与复跑时仓库记录是否一致：是（基线 `8c331c0` 离线回归 242 条）
 - 详细日志：`StarPlan/pytest_second_env.log`
-- 注：`13f02d4` 重建证据包并新增对比脚本回归测试后，当前仓库离线基线为 **242 条**；后续针对当前提交包的复跑应以 242 passed 为一致标准。
+- 注：`13f02d4` 重建证据包并新增对比脚本回归测试后，仓库离线基线为 **242 条**。v0.9.1 新增 6 项可靠性回归后，当前仓库离线基线为 **248 条**；Windows 第二环境在 v0.9.1 上复跑后应更新为 248 passed。
 
 ## 4. 三案例复跑
 

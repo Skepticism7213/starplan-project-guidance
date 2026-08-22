@@ -98,52 +98,6 @@ def _astropy_time(dt: datetime) -> Time:
     return Time(dt, scale="utc")
 
 
-def moon_target_apparent_separation(
-    target_icrs: SkyCoord,
-    obstime: Time,
-    location: EarthLocation,
-    refraction_policy: str = "astropy_default",
-) -> float:
-    """Compute the apparent angular separation between Moon and target.
-
-    This is the SINGLE approved function for moon-target separation.
-    It enforces the C-1 fix: both bodies are transformed to the SAME
-    AltAz frame (same obstime, same location) before computing separation.
-
-    Callers MUST NOT compute separation by calling .separation() across
-    different coordinate frames (e.g., ICRS vs GCRS) — that produces
-    physically meaningless results.
-
-    Args:
-        target_icrs: Target coordinates in ICRS frame.
-        obstime: Observation time (Astropy Time).
-        location: Observer location (Astropy EarthLocation).
-        refraction_policy: Refraction model to use. Currently only
-            'astropy_default' is supported (Astropy's built-in refraction
-            in AltAz transform). Recorded in Manifest for reproducibility.
-
-    Returns:
-        Angular separation in degrees (always >= 0).
-
-    Raises:
-        ValueError: If refraction_policy is not recognized.
-    """
-    if refraction_policy != "astropy_default":
-        raise ValueError(
-            f"Unknown refraction_policy: '{refraction_policy}'. "
-            f"Supported: 'astropy_default'"
-        )
-
-    # Both transforms use the SAME frame with SAME obstime and location
-    altaz_frame = AltAz(obstime=obstime, location=location)
-    target_altaz = target_icrs.transform_to(altaz_frame)
-    moon_coord = get_body("moon", obstime, location)
-    moon_altaz = moon_coord.transform_to(altaz_frame)
-
-    # Same-frame separation is physically valid
-    return float(target_altaz.separation(moon_altaz).deg)
-
-
 def _compute_moon_rise_set(
     night_start: datetime,
     night_end: datetime,
@@ -400,7 +354,12 @@ def compute_observability(
 
     # Moon info summary
     moon_alts = [h.moon_altitude_deg for h in hourly_data if h.moon_altitude_deg is not None]
-    moon_seps = [h.moon_separation_deg for h in hourly_data if h.moon_separation_deg is not None]
+    # W-10 fix: moonlight can only affect the target while the Moon is above
+    # the horizon, so minimum separation is computed on moon-up samples only.
+    moon_seps = [
+        h.moon_separation_deg for h in hourly_data
+        if h.moon_separation_deg is not None and (h.moon_altitude_deg or 0) > 0
+    ]
 
     # Moon phase (approximate from elongation)
     # NOTE: sun_coord and moon_coord are both GCRS (same frame, same obstime/location
@@ -1306,8 +1265,14 @@ def _save_curve(
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    # Configure CJK font support (Windows / macOS / Linux fallbacks)
-    plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "PingFang SC", "Noto Sans CJK SC", "DejaVu Sans"]
+    # Configure CJK font support. If no Chinese font is installed, fall back
+    # to English labels instead of rendering missing-glyph boxes.
+    from matplotlib import font_manager
+    available_fonts = {f.name for f in font_manager.fontManager.ttflist}
+    cjk_candidates = ["Microsoft YaHei", "SimHei", "PingFang SC", "Noto Sans CJK SC"]
+    cjk_font = next((name for name in cjk_candidates if name in available_fonts), None)
+    use_chinese = cjk_font is not None
+    plt.rcParams["font.sans-serif"] = [cjk_font] if cjk_font else ["DejaVu Sans"]
     plt.rcParams["axes.unicode_minus"] = False
 
     times = [h.time for h in hourly_data]
@@ -1315,11 +1280,12 @@ def _save_curve(
 
     fig, ax = plt.subplots(figsize=(10, 5))
     ax.plot(times, alts, "b-o", markersize=3, label=target_name)
-    ax.axhline(y=min_alt, color="r", linestyle="--", alpha=0.7, label=f"最小高度角 {min_alt}°")
+    min_alt_label = f"Min altitude {min_alt}°" if not use_chinese else f"最小高度角 {min_alt}°"
+    ax.axhline(y=min_alt, color="r", linestyle="--", alpha=0.7, label=min_alt_label)
     ax.axhline(y=0, color="k", linestyle="-", alpha=0.3)
-    ax.set_xlabel(f"时间 ({tz_name})")
-    ax.set_ylabel("高度角 (°)")
-    ax.set_title(f"{target_name} 高度角-时间曲线")
+    ax.set_xlabel(f"Time ({tz_name})" if not use_chinese else f"时间 ({tz_name})")
+    ax.set_ylabel("Altitude (°)" if not use_chinese else "高度角 (°)")
+    ax.set_title(f"{target_name} altitude-time curve" if not use_chinese else f"{target_name} 高度角-时间曲线")
     ax.legend()
     ax.grid(True, alpha=0.3)
 

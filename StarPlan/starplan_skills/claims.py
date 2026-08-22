@@ -582,7 +582,7 @@ class AllowedClaimsBuilder:
                 validity_scope=self._scope,
                 source_refs=[src],
                 source_hash=src_hash,
-                allowed_variant_ids=["peak_altitude_v1", "peak_altitude_v2", "schedule_obs_peak_v1", "recommended_window_peak_v1", "schedule_obs_start_v1"],
+                allowed_variant_ids=["peak_altitude_v1", "peak_altitude_v2", "schedule_obs_peak_v1", "recommended_window_peak_v1"],
             ))
 
             # Peak airmass
@@ -613,7 +613,7 @@ class AllowedClaimsBuilder:
                 validity_scope=self._scope,
                 source_refs=[src],
                 source_hash=src_hash,
-                allowed_variant_ids=["window_v1", "window_v2", "recommended_window_time_v1", "recommended_window_reason_v1", "schedule_obs_start_v1", "schedule_proc_v1"],
+                allowed_variant_ids=["window_v1", "window_v2", "recommended_window_time_v1", "recommended_window_reason_v1", "schedule_proc_v1"],
             ))
 
         # Twilight info
@@ -1311,7 +1311,7 @@ class AllowedClaimsBuilder:
             validity_scope=self._scope,
             source_refs=["observability_plan.eliminated_windows"],
             source_hash=self._hash_source({"constraints": sorted(constraints)}),
-            allowed_variant_ids=["blocking_reason_v1", "target_name_not_obs_v1"],
+            allowed_variant_ids=["blocking_reason_v1"],
         ))
 
         # Constraint detail (first eliminated window reason)

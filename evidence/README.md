@@ -114,6 +114,10 @@ StarPlan\.venv\Scripts\python.exe -X utf8 StarPlan\scripts\compare_evidence_hash
 第二环境负责人请直接按 **`evidence/second_environment_rerun_guide.md`** 执行：
 包含最新 main 上的完整重跑步骤、验收标准和提交流程。
 
+## QoderWork 应用内实际调用凭证
+
+`qoderwork_mcp_call_evidence.md` 汇总 2026-08-05 QoderWork CN 桌面端加载 StarPlan Skill 并经 MCP 实际调用三组任务及第二轮调用的会话证据；对应 run_id 与三案例证据包一致。完整原始 qodercli 日志保存在调用本机。
+
 ## 外部科学复核
 
 > 复核人直接使用 **`evidence/external_science_review_checklist.md`** 填写，

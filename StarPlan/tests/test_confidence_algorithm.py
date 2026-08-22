@@ -754,3 +754,12 @@ def run_all():
 if __name__ == "__main__":
     failures = run_all()
     sys.exit(0 if failures == 0 else 1)
+
+
+def test_single_high_confidence_alias_substring_auto_confirms():
+    """5.9: '天狼' is a unique 0.85 alias substring and should resolve without confirmation."""
+    from starplan_skills.target_resolve import resolve_target
+    resolved = resolve_target("天狼")
+    assert resolved.standard_name == "Sirius"
+    assert resolved.requires_confirmation is False
+    assert resolved.confidence >= 0.8
